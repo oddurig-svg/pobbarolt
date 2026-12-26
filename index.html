@@ -208,10 +208,10 @@ dialog::backdrop{opacity:0;transition:opacity .2s ease,overlay .2s allow-discret
 <dialog id="pin" aria-labelledby="pinh"><h2 id="pinh"></h2><p class="undir" id="pint"></p><form><label for="pini">Kóðinn þinn</label><input id="pini" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"><p class="villa" id="pinv" role="alert" hidden></p><div class="adg"><button class="btn">Opna</button><button type="button" class="btn alt" data-loka>Velja annan</button></div></form></dialog>
 <dialog id="hitt" aria-labelledby="hitth"><h2 id="hitth"></h2><p class="undir">Allir í hópnum sjá þetta efst í appinu.</p><div class="kostir"><button class="btn" data-m="0">Núna</button><button class="btn" data-m="15">Eftir 15 mín.</button><button class="btn" data-m="30">Eftir 30 mín.</button><button class="btn" data-m="60">Eftir klukkutíma</button></div><button class="btn alt stor" data-loka>Hætta við</button></dialog>
 <dialog id="laga" aria-labelledby="lagah"><form><h2 id="lagah"></h2><p class="undir" id="lagat"></p><label for="vb">Bjór, kr.</label><input id="vb" inputmode="numeric" autocomplete="off"><label for="vd">Drykkur, kr.</label><input id="vd" inputmode="numeric" autocomplete="off"><p class="villa" id="lvilla" role="alert" hidden></p><div class="adg"><button class="btn">Vista verð</button><button class="btn alt" type="button" data-loka>Hætta við</button></div></form></dialog>
-<script src="stillingar.js"></script>
-<script src="tenging.js"></script>
-<script src="kort.js"></script>
-<script src="figurur.js"></script>
+<script src="stillingar.js?v=1798318345"></script>
+<script src="tenging.js?v=1798318345"></script>
+<script src="kort.js?v=1798318345"></script>
+<script src="figurur.js?v=1798318345"></script>
 <script>
 {
 /* ---------- Staðir. Tímar eru klukkustundir; 27 = kl. 3 um nóttina. h = happy hour [frá, til, verð], hh = tími þekktur en verðið ekki, r = venjulegt verð ---------- */
@@ -257,6 +257,8 @@ let sidFra=lesa("sidFra",null),eg=null,folk={},uid=null,db=null,eigandi=false,te
 
 /* ---------- Klukka: rauntími á röltdaginn, annars sleðinn ---------- */
 const DAGUR=Date.UTC(2027,0,2),raun=()=>(Date.now()-DAGUR)/36e5,erLive=()=>raun()>=11&&raun()<=29;
+/* Prufudagar: allt sem var skráð fyrir kl. 6 að morgni 2. janúar hverfur úr appinu í öllum símum. Hópurinn, kóðarnir og skilaboðin halda sér */
+const NULLA=DAGUR+6*36e5,nytt=t=>Date.now()<NULLA||+t>=NULLA,golf0=()=>Date.now()<NULLA?0:100;// golfleikir dagsins fá númer frá l101 svo gömul skor komi ekki aftur
 const nu=()=>erLive()?raun():profun;
 
 /* ---------- Fjarlægðir og verð ---------- */
@@ -270,9 +272,9 @@ const stada=(b,t=nu())=>opid(b,t)?"opid":t<b.o[0]&&b.o[0]-t<=1?"bradum":"lokad";
 const stadaTexti=(b,t=nu())=>({opid:`Opið til ${kl(b.o[1])}`,bradum:`Opnar ${kl(b.o[0])}`,lokad:t<b.o[0]?`Lokað, opnar ${kl(b.o[0])}`:"Lokað"})[stada(b,t)],merki=b=>`<span class="st ${stada(b)}">${stadaTexti(b)}</span>`;
 /* Verð sem hópurinn leiðréttir: verd/{bar}.{b|d}.{glugginn}, þar sem glugginn er happy hour (h12) eða fullt verð (r) */
 let rett=lesa("verd",{});
-const leidr=(b,k,g)=>{const x=rett[b.id]?.[k]?.[g];return x&&+x.p>=100&&+x.p<=30000?{p:+x.p,t:+x.t||0,pid:x.pid}:null},gluggi=(b,k,t)=>{const h=(b[k].h||[]).find(h=>t>=h[0]&&t<h[1]);return h?"h"+h[0]:"r"};
+const leidr=(b,k,g)=>{const x=rett[b.id]?.[k]?.[g];return x&&+x.p>=100&&+x.p<=30000&&nytt(x.t)?{p:+x.p,t:+x.t||0,pid:x.pid}:null},gluggi=(b,k,t)=>{const h=(b[k].h||[]).find(h=>t>=h[0]&&t<h[1]);return h?"h"+h[0]:"r"};
 const verd=(b,k,t)=>{const v=b[k],hs=(v.h||[]).map(h=>[h[0],h[1],leidr(b,k,"h"+h[0])?.p||h[2]]),h=hs.find(h=>t>=h[0]&&t<h[1]),l=leidr(b,k,gluggi(b,k,t));return h?{p:h[2],til:h[1],l}:{p:l?.p||v.r||null,l,naest:hs.find(h=>h[0]>t)}};
-const minn=()=>eg&&by[eg.at],her=()=>minn()||(sidFra&&sidFra.pid==pid&&by[sidFra.b])||by[(eg?.log||[]).filter(l=>by[l.b]).at(-1)?.b]||null;
+const minn=()=>eg&&by[eg.at],her=()=>minn()||(sidFra&&sidFra.pid==pid&&nytt(sidFra.t)&&by[sidFra.b])||by[(eg?.log||[]).filter(l=>by[l.b]).at(-1)?.b]||null;
 const sidast=()=>(eg?.log||[]).filter(l=>l.k!="w").at(-1)?.k;
 const kind=()=>villKind||(sidast()=="b"?"d":"b");
 function naestu(){
@@ -389,7 +391,7 @@ function synaHop(){
   const l=Object.entries(folk).sort((a,b)=>(b[1].upd||0)-(a[1].upd||0)),allt=talning(l.flatMap(p=>p[1].log)),m=(eg?.log||[]),kostn=m.reduce((s,x)=>s+(x.p||0),0),oth=m.some(x=>!x.p&&x.k!="w");
   const st={bid:"Tengist…",live:bida.length?"Bíð eftir sambandi til að vista síðustu skráningar.":"Uppfærist í beinni hjá öllum.",les:"Þú sérð hópinn en getur ekki skráð. Fáðu réttan hlekk hjá þeim sem bauð þér.",ein:"Ekkert samband við hópinn. Skráningar geymast í símanum og fara inn þegar samband næst."}[tenging];
   const flip=`<div class="rod fest">${[["hop","Hópurinn"],["eg","Ég"]].map(([i,n])=>`<button data-hs="${i}" aria-pressed="${hopsyn==i}">${n}</button>`).join("")}</div>`;
-  if(hopsyn=="hop")return flip+`<h2>Hópurinn núna</h2><p class="undir">${st}</p><div class="sam">${tolur(allt)}</div>${stodutafla()}<h2 style="margin-top:26px">Hvar eru allir?</h2><ul class="listi">${l.map(([id,p])=>{const s=p.log.at(-1),o=p.olvun;return`<li class="folk">${andlit(id)}<strong>${esc(p.name)}${id==pid?" (þú)":""}</strong><small>${p.heim?`Heima síðan ${klT(p.heim)}`:by[p.at]?by[p.at].n:"Á ferðinni"}${s?` · ${s.s?esc(s.s):HEITI[s.k].toLowerCase()} kl. ${klT(s.t)}`:""}</small><div class="stiga">${o?`<b>${o.n?`Stig ${o.n}: `:""}${STIG[o.n]}</b> kl. ${klT(o.t)}${o.n>=31&&id!=pid?" · kíkið á viðkomandi":""}`:"Stig ölvunar ekki merkt"}<i class="maelir"><u class="${o?.n>=31?"hatt":""}" style="width:${o?o.n/37*100:0}%"></u></i></div></li>`}).join("")}</ul>`;
+  if(hopsyn=="hop")return flip+`<h2>Hópurinn núna</h2><p class="undir">${st}${Date.now()<NULLA?" Prófið að vild, allt núllast að morgni 2. janúar.":""}</p><div class="sam">${tolur(allt)}</div>${stodutafla()}<h2 style="margin-top:26px">Hvar eru allir?</h2><ul class="listi">${l.map(([id,p])=>{const s=p.log.at(-1),o=p.olvun;return`<li class="folk">${andlit(id)}<strong>${esc(p.name)}${id==pid?" (þú)":""}</strong><small>${p.heim?`Heima síðan ${klT(p.heim)}`:by[p.at]?by[p.at].n:"Á ferðinni"}${s?` · ${s.s?esc(s.s):HEITI[s.k].toLowerCase()} kl. ${klT(s.t)}`:""}</small><div class="stiga">${o?`<b>${o.n?`Stig ${o.n}: `:""}${STIG[o.n]}</b> kl. ${klT(o.t)}${o.n>=31&&id!=pid?" · kíkið á viðkomandi":""}`:"Stig ölvunar ekki merkt"}<i class="maelir"><u class="${o?.n>=31?"hatt":""}" style="width:${o?o.n/37*100:0}%"></u></i></div></li>`}).join("")}</ul>`;
   return flip+`${eg?`<h2>Stig ölvunar</h2><p class="undir">${eg.olvun?`${eg.olvun.n?`Stig ${eg.olvun.n}: `:""}${STIG[eg.olvun.n]}, merkt kl. ${klT(eg.olvun.t)}.`:"Ekkert merkt enn."} Appið spyr eftir hverja tvo drykki.</p><div class="adg"><button class="btn alt" data-olv>Stilla stig</button></div><h2 style="margin-top:22px">Mínar skráningar</h2><p class="undir">${m.length?`Áætlað samtals ${oth?"að minnsta kosti ":""}${kr(kostn)}`:"Ekkert skráð enn."}</p>${["b","d","w"].map(k=>{const n=m.filter(x=>x.k==k).length;return`<div class="fjoldi"><span class="${k}">${IK[k]}${HEITI[k]}</span><button data-minus="${k}" aria-label="Fækka: ${HEITI[k]}" ${n?"":"disabled"}><svg class="t" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><b class="num">${n}</b><button data-plus="${k}" aria-label="Fjölga: ${HEITI[k]}"><svg class="t" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>`}).join("")}<ul class="listi" style="margin-top:10px">${m.map(x=>`<li class="skra"><span>${x.s?esc(x.s):HEITI[x.k]} · ${by[x.b]?.n||"á ferðinni"} · ${klT(x.t)}</span><span class="tv">${x.k=="w"?"":`<button data-tegund="${x.i}" data-tk="${x.k}">Breyta</button>`}<button data-eyda="${x.i}">Eyða</button></span></li>`).reverse().join("")}</ul>${db?.eign&&db.eign.minn==pid&&db.eign.pin?`<h2 style="margin-top:22px">Kóðinn þinn</h2><p class="pinkodi num">${esc(db.eign.pin)}</p><p class="undir">Aðeins þessi sími getur skráð á þig. Notaðu kóðann ef þú opnar appið í öðrum síma, öðrum vafra eða af heimaskjánum.</p>`:""}<div class="adg"><button class="btn alt" data-nafn>Skipta um manneskju</button></div><h2 style="margin-top:22px">Skilaboð</h2><p class="undir">Óvænt skilaboð koma á skjáinn öðru hverju 2. janúar, hver þeirra einu sinni.${lesa("skilaAf",false)?" Slökkt er á þeim í þínum síma.":""}</p><div class="adg"><button class="btn alt" data-skilaprufa>Prófa</button><button class="btn alt" data-skilaaf>${lesa("skilaAf",false)?"Kveikja":"Slökkva"}</button>${eigandi?`<button class="btn" data-skilany>Bæta við skilaboðum</button>`:""}</div><h2 style="margin-top:22px">Heimferð</h2><p class="undir">${eg.heim?`Hópurinn sér að þú ert heima síðan ${klT(eg.heim)}.`:"Láttu hina vita þegar þú ert kominn heim."} Hreyfill er í síma <a href="tel:+3545885522">588 5522</a>.</p><div class="adg"><button class="btn ${eg.heim?"alt":""}" data-heim>${eg.heim?"Ég er ekki heima":"Ég er heima"}</button></div>`:`<p class="undir">Veldu þig af listanum fyrst.</p><div class="adg"><button class="btn" data-nafn>Veldu þig</button></div>`}`}
 const UT="cubic-bezier(.23,1,.32,1)",MILLI="cubic-bezier(.77,0,.175,1)",RODIN=["kort","barir","golf","hopur"];
 // Valda pillan rennur frá fyrra vali að því nýja, eins og gula röndin á Ormstungusíðunni
@@ -526,7 +528,7 @@ for(const d of["#hitt","#laga","#olv","#leikir","#skila","#naestu","#pin"])$(d).
 const MEST=9,par=i=>3+i%3,NOFN={"-4":"Fjórum undir","-3":"Albatros","-2":"Örn","-1":"Fugl",0:"Par",1:"Skolli",2:"Skrambi"};
 let golf=lesa("golf",{}),sopar=null;
 const gildur=g=>g&&Array.isArray(g.holur)&&g.holur.length>=3&&g.holur.length<=MEST&&g.holur.every(i=>by[i]);
-const sidasti=()=>{let n=0;while(gildur(golf["l"+(n+1)]))n++;return n};
+const sidasti=()=>{const g=golf0();let n=g;while(gildur(golf["l"+(n+1)]))n++;return n>g?n:0},naestiLeikur=()=>"l"+((sidasti()||golf0())+1);
 const leikur=()=>{const n=sidasti();return n?{id:"l"+n,...golf["l"+n]}:null},minnLeikur=()=>{const g=leikur();return g&&eg&&hlutur(eg.golf[g.id]).inn===true?g:null},holan=id=>{const g=minnLeikur();return g?g.holur.indexOf(id)+1:0};
 const med=l=>Object.entries(folk).filter(([,p])=>hlutur(p.golf[l]).inn===true);
 const stig=(p,l)=>{const q=hlutur(hlutur(p.golf[l]).s);return (golf[l]?.holur||[0,0,0]).map((_,i)=>Number.isInteger(q[i])&&q[i]>0&&q[i]<100?q[i]:null)};
@@ -553,7 +555,7 @@ const VOLLUR=`<svg class="vollur" viewBox="0 0 360 120" aria-hidden="true"><path
 const BGOLF=`<span class="bgolf" role="img" aria-label="Bjórgolf">${IK.b}golf</span>`;
 const REGLUR=`<details style="margin-top:14px"><summary>Reglurnar</summary><ul class="reglur"><li><b>Þú verður að fá þér stóran bjór á hverjum stað.</b></li><li>Þrjár holur til að byrja með, einn staður er ein hola.</li><li>Parið er fjöldi sopa til að klára bjórinn: 3, 4 og 5.</li><li>Ef stemningin er góð má bæta við holum, allt að níu. Parið er 3, 4 og 5 til skiptis.</li><li>Fæstir sopar samtals vinna. <b>Sigurvegarinn fær að snúa hjólinu á English Pub.</b></li><li>Enginn tímamælir. Vatnsglas á milli hola.</li></ul></details>`;
 function synaGolf(){
-  const n=sidasti(),naesti="l"+(n+1),bid=med(naesti),iBid=eg&&hlutur(eg.golf[naesti]).inn===true;
+  const n=sidasti(),naesti=naestiLeikur(),bid=med(naesti),iBid=eg&&hlutur(eg.golf[naesti]).inn===true;
   if(!n||iBid||!med("l"+n).length){const alls=Object.entries(folk).filter(([id,p])=>!p.heim||bid.some(x=>x[0]==id));
     return`${VOLLUR}<h2>${BGOLF}</h2><p class="undir">Þrjár holur, þrír barir nálægt hver öðrum. Allir ýta á takkann og appið velur staðina.</p>
     ${iBid?`<div class="andlitin">${alls.map(([id,p])=>`<span class="${bid.some(x=>x[0]==id)?"":"ekki"}">${andlit(id)}${esc(p.name)}</span>`).join("")}</div><p>${bid.length} af ${alls.length} eru með. Holurnar veljast sjálfkrafa þegar allir eru komnir.</p><button class="btn stor" data-hefja="${naesti}">Byrja núna með ${bid.length}</button><button class="btn alt stor" data-ut="${naesti}">Hætta við</button>`
@@ -571,7 +573,7 @@ function synaGolf(){
   ${iLeik&&fj<MEST?`<button class="btn alt stor" data-hola>Bæta við holu ${fj+1}, par ${par(fj)}</button>`:""}
   ${tafla.length?`<h3 style="margin-top:22px">Staðan</h3><div class="rulla"><table class="stig num"><thead><tr><th>Spilari</th>${g.holur.map((_,i)=>`<th>${fj>3?i+1:"Par "+par(i)}</th>`).join("")}<th>Alls</th></tr></thead><tbody>${tafla.map(x=>`<tr><td><div>${andlit(x.id)}<span>${esc(x.p.name)}</span></div></td>${x.q.map(q=>`<td>${q??"–"}</td>`).join("")}<td>${x.b?plus(x.s):"–"}</td></tr>`).join("")}</tbody></table></div>`:""}
   <div class="adg"><button class="btn alt" data-golfkort>Holurnar á korti</button>${!byrjad&&iLeik?`<button class="btn alt" data-hefja="${l}">Velja aðrar holur</button>`:""}${byrjad&&(buid||nuna<0)?`<button class="btn ${buid?"":"alt"}" data-golf="${naesti}">${iLeik?"Spila aftur":"Nýr leikur"}</button>`:""}${iLeik?`<button class="btn alt" data-haetta="${l}">Hætta í golfinu</button>`:""}</div>${REGLUR}`}
-function skraSopa(i){const l=leikur()?.id,g=leikur();if(!l||!eg)return;const n=sopar,fyrir=pid,var_=eg.at;sopar=null;breyta({at:g.holur[i],heim:null,golf:{[l]:{s:{[i]:n}}}});if(stig(eg,l).every(x=>x!=null))efni.scrollTop=0;tost(`${heitiStigs(n,par(i))}${i<g.holur.length-1?`. Næst: ${by[g.holur[i+1]].n}`:""}`,()=>{sopar=null;bida.push({id:fyrir,b:{at:var_,golf:{[l]:{s:{[i]:null}}},upd:Date.now()}});geyma("bid",bida);syna();senda()})}
+function skraSopa(i){const l=leikur()?.id,g=leikur();if(!l||!eg)return;const n=sopar,fyrir=pid,var_=eg.at;sopar=null;breyta({at:g.holur[i],heim:null,golf:{[l]:{s:{[i]:n}}}});if(stig(eg,l).every(x=>x!=null))efni.scrollTop=0;tost(`${heitiStigs(n,par(i))}${i<g.holur.length-1?`. Næst: ${by[g.holur[i+1]].n}`:""}`,()=>{sopar=null;bida.push({id:fyrir,b:{at:var_,att:Date.now(),golf:{[l]:{s:{[i]:null}}},upd:Date.now()}});geyma("bid",bida);syna();senda()})}
 
 /* ---------- Þátttakendur og skráningar ----------
    roster/{id}: nafnalistinn, aðeins eigandi síðunnar breytir honum.
@@ -580,11 +582,11 @@ function skraSopa(i){const l=leikur()?.id,g=leikur();if(!l||!eg)return;const n=s
 let pid=lesa("pid",null),roster=lesa("roster",null),crew=lesa("crew",{}),bida=lesa("bid",[]),sendir=false;
 const hlutur=x=>x&&typeof x=="object"&&!Array.isArray(x)?x:{};
 const sameina=(a,b)=>{const o={...a};for(const k in b)o[k]=b[k]&&typeof b[k]=="object"?sameina(hlutur(o[k]),b[k]):b[k];return o};
-const hreint=(n,p)=>({name:String(n||"Nafnlaus").slice(0,24),at:by[p.at]?p.at:null,upd:+p.upd||0,golf:hlutur(p.golf),olvun:Object.values(hlutur(p.olvun)).filter(x=>x&&Number.isInteger(x.n)&&x.n>=0&&x.n<=37&&+x.t>0&&+x.t<8e15).sort((a,b)=>a.t-b.t).at(-1)||null,heim:+p.heim>0&&+p.heim<8e15?+p.heim:null,log:Object.entries(hlutur(p.log)).filter(([,x])=>x&&!x.x&&Object.hasOwn(HEITI,x.k)&&+x.t>0&&+x.t<8e15).map(([i,x])=>({i,k:x.k,b:by[x.b]?x.b:null,t:+x.t,p:+x.p||null,s:typeof x.s=="string"?x.s.slice(0,24)||null:null})).sort((a,b)=>a.t-b.t)});
+const hreint=(n,p)=>({name:String(n||"Nafnlaus").slice(0,24),at:by[p.at]&&nytt(p.att)?p.at:null,upd:+p.upd||0,golf:hlutur(p.golf),olvun:Object.values(hlutur(p.olvun)).filter(x=>x&&!x.x&&Number.isInteger(x.n)&&x.n>=0&&x.n<=37&&+x.t>0&&+x.t<8e15&&nytt(x.t)).sort((a,b)=>a.t-b.t).at(-1)||null,heim:+p.heim>0&&+p.heim<8e15&&nytt(p.heim)?+p.heim:null,log:Object.entries(hlutur(p.log)).filter(([,x])=>x&&!x.x&&Object.hasOwn(HEITI,x.k)&&+x.t>0&&+x.t<8e15&&nytt(x.t)).map(([i,x])=>({i,k:x.k,b:by[x.b]?x.b:null,t:+x.t,p:+x.p||null,s:typeof x.s=="string"?x.s.slice(0,24)||null:null})).sort((a,b)=>a.t-b.t)});
 /* Grunnhópurinn er alltaf til staðar; nafnalistinn í gagnagrunninum bætist ofan á hann */
 const GRUNN=Object.fromEntries(HOPUR.map(([id,name],n)=>[id,{name,n}])),listi=()=>({...GRUNN,...roster}),andlit=id=>`<i class="andlit" style="--lit:${FIG.lit(id)}">${FIG.mynd(id,1)}</i>`;
 function reikna(){folk={};for(const[id,m]of Object.entries(listi())){if(!m||m.falinn)continue;let p=hlutur(crew[id]);for(const q of bida)if(q.id==id)p=sameina(p,q.b);folk[id]=hreint(m.name,p)}eg=pid&&folk[pid]||null}
-function breyta(b){b.upd=Date.now();bida.push({id:pid,b});geyma("bid",bida);syna();senda()}
+function breyta(b){b.upd=Date.now();if("at"in b)b.att=b.upd;bida.push({id:pid,b});geyma("bid",bida);syna();senda()}
 async function senda(){
   if(!db||sendir||!bida.length||tenging=="les")return;sendir=true;
   const id=bida[0].id,n=bida.filter(q=>q.id==id),b=n.reduce((o,q)=>sameina(o,q.b),{});let bid=0;
@@ -641,8 +643,11 @@ $("#nytt").onsubmit=async e=>{e.preventDefault();const reitur=$("#nafn"),til=new
 const nyttId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 $("#eg").onclick=()=>veljaMig();
 function baeta(k,teg){if(!eg)return veljaMig(()=>baeta(k,teg));const b=minn(),i=nyttId(),fyrir=pid;villKind=null;breyta({log:{[i]:{k,b:b?.id||null,t:Date.now(),p:b&&k!="w"?verd(b,k,nu()).p:null,...(teg?{s:teg}:{})}}});tost(`${teg?`${teg} komið á blað`:`${HEITI[k]} skráð${k=="w"?"":"ur"}`}${b?": "+b.n:""}`,()=>eyda(i,fyrir));if(afengt({k,s:teg}))nyrAf=true;if(!$("#teg").open)kannaOlv()}
-function eyda(i,id=pid){bida.push({id,b:{log:{[i]:{x:true}},upd:Date.now()}});geyma("bid",bida);syna();senda()}
-function inn(id){if(!eg)return veljaMig(()=>inn(id));const a=eg.at==id?null:id;breyta({at:a,...(a?{heim:null}:{})});if(a)tost(`Þinn staður: ${by[id].n}`);else{sidFra={pid,b:id};geyma("sidFra",sidFra);$("#tost").classList.remove("a");syna();opnaNaestu(by[id])}}
+/* Þegar áfengur drykkur er tekinn af blaði hreinsast ölvunarstig sem var merkt eftir hann. Sé enginn áfengur drykkur eftir hreinsast öll stig */
+function eyda(i,id=pid){const p=bida.filter(q=>q.id==id).reduce((o,q)=>sameina(o,q.b),hlutur(crew[id])),l=folk[id]?.log||[],x=l.find(q=>q.i==i),ut={};
+  if(x&&afengt(x)){const eftir=l.some(q=>q.i!=i&&afengt(q));for(const[k,o]of Object.entries(hlutur(p.olvun)))if(o&&!o.x&&(!eftir||+o.t>=x.t))ut[k]={x:true}}
+  const h=Object.keys(ut).length;bida.push({id,b:{log:{[i]:{x:true}},...(h?{olvun:ut}:{}),upd:Date.now()}});geyma("bid",bida);syna();senda();if(h&&id==pid&&!$("#teg").open)tost(eg?.olvun?`Drykkur tekinn af. Stigið er aftur ${eg.olvun.n}.`:"Drykkur tekinn af og ölvunarstig hreinsað")}
+function inn(id){if(!eg)return veljaMig(()=>inn(id));const a=eg.at==id?null:id;breyta({at:a,...(a?{heim:null}:{})});if(a)tost(`Þinn staður: ${by[id].n}`);else{sidFra={pid,b:id,t:Date.now()};geyma("sidFra",sidFra);$("#tost").classList.remove("a");syna();opnaNaestu(by[id])}}
 // Þegar farið er af stað: fjórir næstu opnu staðir, og næsta hola fremst ef bjórgolf er í gangi
 let naestuStadir=[];
 function opnaNaestu(fra){const t=nu(),k=kind(),g=minnLeikur(),hi=g?stig(eg,g.id).findIndex(x=>x==null):-1,hola=hi>=0?by[g.holur[hi]]:null;
