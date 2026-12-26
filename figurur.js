@@ -42,4 +42,4 @@ gestur:{b:"#454d68",s:bolur("#59617e")+haus()+augu()+brun("#3a2b22")+nef+glott+`
 };
 return{...F,mynd:(id,haus)=>`<svg class="fig" viewBox="${haus?(F[id]?.v||"40 6 80 98"):"14 0 140 170"}" preserveAspectRatio="xMidYM${haus?"id":"ax"} ${haus?"slice":"meet"}" aria-hidden="true">${(F[id]||F.gestur).s}</svg>`,lit:id=>(F[id]||F.gestur).b}
 })();
-const HOPUR=[["siggi","Siggi","Alltaf graður"],["metub","MetúB","Alltaf í smók"],["emil","Emil","Viský, takk"],["oddur","Oddur","Kemst aldrei"],["krissi","Krissi","Mjólk í pela"],["kolli","Kolli","Norski skógarkötturinn"],["valdimar","Valdimar","Sá unglingaveiki"],["arnor","Arnór Gauti","Með í för"]];
+const HOPUR=[["siggi","Siggi","Alltaf graður"],["metub","MetúB","Alltaf í smók"],["emil","Emil","Viský, takk"],["oddur","Oddur","Kemst aldrei"],["krissi","Krissi","Mjólk í pela"],["kolli","Kolli","Norski skógarkötturinn"],["valdimar","Valdimar","Sá unglingaveiki"],["arnor","Arnór Gauti","Rauðhærður"]];
