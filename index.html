@@ -208,10 +208,10 @@ dialog::backdrop{opacity:0;transition:opacity .2s ease,overlay .2s allow-discret
 <dialog id="pin" aria-labelledby="pinh"><h2 id="pinh"></h2><p class="undir" id="pint"></p><form><label for="pini">Kóðinn þinn</label><input id="pini" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"><p class="villa" id="pinv" role="alert" hidden></p><div class="adg"><button class="btn">Opna</button><button type="button" class="btn alt" data-loka>Velja annan</button></div></form></dialog>
 <dialog id="hitt" aria-labelledby="hitth"><h2 id="hitth"></h2><p class="undir">Allir í hópnum sjá þetta efst í appinu.</p><div class="kostir"><button class="btn" data-m="0">Núna</button><button class="btn" data-m="15">Eftir 15 mín.</button><button class="btn" data-m="30">Eftir 30 mín.</button><button class="btn" data-m="60">Eftir klukkutíma</button></div><button class="btn alt stor" data-loka>Hætta við</button></dialog>
 <dialog id="laga" aria-labelledby="lagah"><form><h2 id="lagah"></h2><p class="undir" id="lagat"></p><label for="vb">Bjór, kr.</label><input id="vb" inputmode="numeric" autocomplete="off"><label for="vd">Drykkur, kr.</label><input id="vd" inputmode="numeric" autocomplete="off"><p class="villa" id="lvilla" role="alert" hidden></p><div class="adg"><button class="btn">Vista verð</button><button class="btn alt" type="button" data-loka>Hætta við</button></div></form></dialog>
-<script src="stillingar.js?v=1798318345"></script>
-<script src="tenging.js?v=1798318345"></script>
-<script src="kort.js?v=1798318345"></script>
-<script src="figurur.js?v=1798318345"></script>
+<script src="stillingar.js?v=1798318890"></script>
+<script src="tenging.js?v=1798318890"></script>
+<script src="kort.js?v=1798318890"></script>
+<script src="figurur.js?v=1798318890"></script>
 <script>
 {
 /* ---------- Staðir. Tímar eru klukkustundir; 27 = kl. 3 um nóttina. h = happy hour [frá, til, verð], hh = tími þekktur en verðið ekki, r = venjulegt verð ---------- */
@@ -601,7 +601,7 @@ let eftir=null,sidNofn="";
 const frataekinn=id=>!!db?.eign?.er(id)&&db.eign.minn!=id;
 // Skráningar sem var hafnað geymast í símanum og fara inn ef sama figúra opnast hér síðar
 function endurheimta(id){const h=lesa("hafnad",{});if(!h[id])return;bida.push(...h[id]);delete h[id];geyma("hafnad",h);geyma("bid",bida);senda()}
-async function taka(id,pin){const e=db?.eign;if(!e||e.minn==id&&!pin)return"ok";try{const s=await e.taka(id,pin);if(s=="ok")endurheimta(id);return s}catch(x){console.warn(x);return pin?"samband":"ok"}}// án sambands er skráð í símann og eignarhaldið sannreynt þegar það næst
+async function taka(id,pin){const e=db?.eign;if(!e||e.minn==id&&e.er(id)&&!pin)return"ok";try{const s=await(pin?e.taka(id,pin):Promise.race([e.taka(id),new Promise((_,x)=>setTimeout(()=>x("seint"),5000))]));if(s=="ok")endurheimta(id);return s}catch(x){console.warn(x);return pin?"samband":"ok"}}// án sambands er skráð í símann og eignarhaldið sannreynt þegar það næst
 let pinId=null,pinAfram=null;
 function opnaPin(id,f){pinId=id;pinAfram=f;const n=listi()[id]?.name||"";$("#pinh").textContent=`${n} er í notkun í öðrum síma`;$("#pint").textContent=`Ertu ${n}? Kóðinn þinn er í hinum símanum undir Hópur og svo Ég. Ef þú finnur hann ekki getur sá sem stjórnar hópnum losað símann.`;$("#pini").value="";$("#pinv").hidden=true;$("#pin").showModal()}
 $("#pin form").onsubmit=async e=>{e.preventDefault();const k=$("#pini").value.trim(),v=t=>{$("#pinv").textContent=t;$("#pinv").hidden=false};if(!/^\d{4}$/.test(k))return v("Kóðinn er fjórir tölustafir.");
