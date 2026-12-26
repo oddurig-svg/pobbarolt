@@ -1,0 +1,40 @@
+// Tengir appið við gagnagrunninn. Hópkóðinn er í hlekknum á eftir # og fer aldrei til vefþjónsins sem hýsir síðuna.
+{
+const geymt=(k,v)=>{try{if(v!==undefined)localStorage.setItem(k,v);return localStorage.getItem(k)}catch{return null}};
+const [h,s]=location.hash.slice(1).split(".");
+if(h)geymt("rolt.hopur",h);if(s)geymt("rolt.stjorn",s);
+if(s)history.replaceState(null,"","#"+h); // stjórnkóðinn hverfur úr slóðinni svo honum sé ekki deilt óvart
+const hopur=h||geymt("rolt.hopur")||"",stjorn=s||geymt("rolt.stjorn")||null;
+const taeki=geymt("rolt.taeki")||geymt("rolt.taeki",Math.random().toString(36).slice(2)+Date.now().toString(36))||"taeki";
+const kalla=async(fall,gogn)=>{
+  let r;try{r=await fetch(SUPABASE_SLOD.replace(/\/+$/,"")+"/rest/v1/rpc/"+fall,{method:"POST",headers:{"Content-Type":"application/json",apikey:SUPABASE_LYKILL,...(SUPABASE_LYKILL.startsWith("eyJ")?{Authorization:"Bearer "+SUPABASE_LYKILL}:{})},body:JSON.stringify(gogn),signal:AbortSignal.timeout?.(12000)})}catch(e){throw{code:"unavailable",message:String(e)}}
+  if(!r.ok)throw{code:"unavailable",message:r.status+" "+(await r.text().catch(()=>""))};return r.json()};
+// Skráir tækið og IP-tölu þess og fær til baka hver notaði það síðast
+const hver=pid=>kalla("rolt_hver",{kodi:hopur,taeki,pid:pid||null}).catch(e=>{console.warn(e);return null});
+let minnPid=null;try{minnPid=JSON.parse(geymt("rolt.pid"))}catch{}
+const thekkt=hopur?hver(minnPid):Promise.resolve(null);
+let skjol=new Map(),fra=null,klar=false,hlust=new Set(),timi=null,iGangi=null,bilanir=0;
+const mynd=(id,d)=>({id,exists:d!==undefined,data:()=>d,metadata:{fromCache:!klar,hasPendingWrites:false}});
+const safn=c=>({docs:[...skjol].filter(([k])=>k.startsWith(c+"/")&&!k.slice(c.length+1).includes("/")).map(([k,d])=>mynd(k.slice(c.length+1),d)),metadata:{fromCache:!klar,hasPendingWrites:false}});
+function saekja(){return iGangi||(iGangi=(async()=>{try{
+    const r=await kalla("rolt_lesa",{kodi:hopur,sidan:fra});
+    if(!r||r.villa)throw{code:"revoked",message:"rangur hlekkur"};
+    const fyrst=!klar,b=new Set();for(const x of r.skjol){const ny=JSON.stringify(x.gogn);if(JSON.stringify(skjol.get(x.slod))!==ny){skjol.set(x.slod,x.gogn);b.add(x.slod)}}
+    fra=r.nuna;klar=true;bilanir=0;if(fyrst||b.size)for(const l of [...hlust])l.f(b,fyrst)
+  }catch(e){bilanir++;if(e.code=="revoked"){for(const l of [...hlust])l.v?.(e);hlust.clear()}else console.warn(e)}finally{iGangi=null}})())}
+function aftur(){clearTimeout(timi);if(!hlust.size)return;timi=setTimeout(async()=>{if(!document.hidden)await saekja();aftur()},Math.min(20000,3000*(1+bilanir)))}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)saekja()});addEventListener("online",()=>saekja());
+async function skrifa(slod,gogn,adferd){
+  if(slod.startsWith("data/users/")){geymt("rolt."+slod,JSON.stringify(gogn));await hver(gogn.pid);return}
+  const r=await kalla("rolt_skrifa",{kodi:hopur,stjornkodi:stjorn,slod,gogn,adferd});
+  if(r!=="ok")throw{code:"invalid_argument",message:r};if(iGangi)await iGangi;await saekja()}
+function hlusta(passar,gefa,v){let fyrst=true;const l={v,f:(b,f0)=>{if(f0||fyrst||[...b].some(passar)){fyrst=false;gefa()}}};hlust.add(l);if(klar)setTimeout(()=>l.f(new Set(),true));else saekja();aftur();return()=>hlust.delete(l)}
+const db={
+  doc:p=>({id:p.split("/").pop(),path:p,
+    get:async()=>{if(p.startsWith("data/users/")){const x=geymt("rolt."+p),h=x?null:await thekkt;return mynd("",x?JSON.parse(x):h?{pid:h}:undefined)}await saekja();if(!klar)throw{code:"unavailable"};return mynd(p.split("/").pop(),skjol.get(p))},
+    set:d=>skrifa(p,d,"setja"),update:d=>skrifa(p,d,"sameina"),
+    onSnapshot:(f,v)=>hlusta(k=>k===p,()=>f(mynd(p.split("/").pop(),skjol.get(p))),v)}),
+  collection:c=>({path:c,onSnapshot:(f,v)=>hlusta(k=>k.startsWith(c+"/"),()=>f(safn(c)),v)})};
+const user={id:async()=>taeki,isOwner:async()=>!!stjorn,can:async()=>true,canEdit:async()=>!!stjorn};
+window.claude={use:async n=>n=="user"?user:n=="db"?(hopur&&!/SETTU/.test(SUPABASE_SLOD)?db:null):null};
+}

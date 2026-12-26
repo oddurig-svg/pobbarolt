@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pöbbarölt 2. janúar</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#22263a">
+<meta name="apple-mobile-web-app-title" content="Pöbbarölt">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--yellow:#f3ce03;--peach:#f8b870;--nott:#22263a;--nott2:#2b3147;--land:#343c55;--lina1:#454d68;--lina2:#59617e;--hvitt:#fffdf7;--ljost:#e6e2d6;--daufur:#bdb6a6;--vatn:#a9d3e6;--opid:#46c776;--bradum:#ff9b2f;--lokad:#f0565b;
+--ut:cubic-bezier(.23,1,.32,1);--skuffa:cubic-bezier(.32,.72,0,1);--fyrirsogn:Inter,system-ui,sans-serif;--texti:Inter,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{display:flex;flex-direction:column;background:var(--nott);color:var(--hvitt);font:16px/1.45 var(--texti)}
+h1,h2,h3{font-family:var(--fyrirsogn);line-height:1.15;letter-spacing:-.02em;margin:0;text-wrap:balance}p{margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;border-radius:8px}
+.t{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 20px;border-radius:999px;background:var(--yellow);color:var(--nott);font-weight:700;transition:scale .16s var(--ut)}
+.btn.alt{background:none;color:var(--hvitt);box-shadow:inset 0 0 0 1.5px var(--lina2)}
+.num{font-variant-numeric:tabular-nums}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:#ffdf2e}.btn.alt:hover{background:var(--land)}}
+</style>
+</head>
+<body>
+<style>
+header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;z-index:3}
+header h1{font-size:22px}header p{font-size:15px;line-height:1.3;color:var(--ljost)}
+#eg{min-height:44px;padding:6px 16px;font-size:16px;max-width:46%;flex:none}#eg span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#fundur{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin:0 12px 10px;padding:8px 14px;min-height:56px;border-radius:14px;background:var(--yellow);color:var(--nott);text-align:left;line-height:1.25;transition:scale .16s var(--ut);animation:birt .25s var(--ut)}#fundur:active{scale:.98}#fundur strong{display:block;font:700 17px/1.15 var(--fyrirsogn)}#fundur small{font-size:15.5px}#fundur b{font-size:22px}
+@keyframes birt{from{opacity:0;transform:translateY(-8px)}}
+main{position:relative;flex:1;overflow:hidden;overflow:clip;isolation:isolate;max-width:100%}
+#kort{position:absolute;inset:0;background:#1a1d2e;touch-action:none;overflow:hidden;cursor:grab}
+#kort>svg{position:absolute;left:-50%;top:-50%;width:200%;height:200%;transform-origin:0 0}
+#kort text{font-family:var(--texti);fill:var(--daufur);text-anchor:middle;font-size:var(--f,12px);font-weight:500;paint-order:stroke;stroke:var(--nott2);stroke-width:2.5px;stroke-linejoin:round}
+#kort text.s{font-weight:500;font-size:calc(var(--f,12px)*1.4);stroke:none}
+#pinnar{position:absolute;inset:0;pointer-events:none}
+.pinni{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;pointer-events:auto}
+.pinni>i{position:absolute;inset:14px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 2px var(--nott),0 0 0 5px var(--st),0 0 0 6px var(--nott);transition:scale .16s var(--ut),box-shadow .2s}
+.pinni.d>i{background:var(--peach)}.pinni.bd>i{background:linear-gradient(90deg,var(--yellow) 50%,var(--peach) 50%)}
+.pinni.lokad>i{background:var(--lina2)}
+.pinni b{position:absolute;left:36px;top:50%;translate:0 -50%;white-space:nowrap;font:700 14px/1.15 var(--fyrirsogn);text-shadow:0 0 3px var(--nott),0 0 3px var(--nott),0 0 6px var(--nott);text-align:left}
+.pinni b small{display:block;font:500 13px/1.2 var(--texti);color:var(--ljost)}
+.pinni.v b{left:auto;right:36px;text-align:right}
+.pinni{--st:var(--lokad)}.pinni.st-opid{--st:var(--opid)}.pinni.st-bradum{--st:var(--bradum)}
+.st{display:inline-block;font-weight:700;color:var(--l);white-space:nowrap}.st::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--l);margin-right:7px}.st.opid{--l:var(--opid)}.st.bradum{--l:var(--bradum)}.st.lokad{--l:var(--lokad)}
+.pinni b{transition:opacity .25s ease,visibility 0s}.pinni.faela b{opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s .2s}
+.pinni[aria-pressed=true]{z-index:3}.pinni[aria-pressed=true]>i{box-shadow:0 0 0 2px var(--nott),0 0 0 5px var(--st),0 0 0 7px var(--nott),0 0 0 10px var(--yellow)}.pinni[aria-pressed=true] b{color:var(--yellow)}
+.pinni em{position:absolute;left:50%;bottom:31px;translate:-50% 0;display:flex;font:700 13px/22px var(--texti)}
+.pinni em u{min-width:24px;padding:0 5px;border-radius:12px;background:var(--hvitt);color:var(--nott);text-decoration:none;text-align:center;box-shadow:0 0 0 2px var(--nott)}.pinni em u+u{margin-left:-6px}
+#takkar{position:absolute;right:12px;top:12px;display:grid;gap:8px;z-index:2}
+#takkar button{width:44px;height:44px;border-radius:12px;background:var(--nott);box-shadow:0 0 0 1px var(--lina1);display:grid;place-items:center;transition:scale .16s var(--ut)}
+#osm{position:absolute;left:10px;top:8px;z-index:2;font-size:13px;color:var(--ljost)}
+</style>
+<header><div><h1>Pöbbarölt</h1><p id="hvar"></p></div><button class="btn alt" id="eg"><i hidden></i><span>Veldu þig</span></button></header>
+<button id="fundur" hidden></button>
+<main>
+<div id="kort" tabindex="0" role="application" aria-label="Kort af miðbæ Reykjavíkur. Örvar færa kortið, plús og mínus stækka og minnka."><svg aria-hidden="true"></svg><div id="pinnar"></div></div>
+<a id="osm" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
+<div id="takkar"><button id="inn" aria-label="Stækka kort"><svg class="t" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="ut" aria-label="Minnka kort"><svg class="t" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="allt" aria-label="Sýna alla staði"><svg class="t" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button></div>
+<style>
+#sida{position:absolute;inset:0;z-index:4;background:var(--nott)}
+#efni{height:100%;max-width:680px;margin:auto;overflow:hidden auto;overscroll-behavior:contain;padding:14px 16px 28px;outline:0}
+#efni h2{font-size:22px;margin-bottom:4px}#efni h3{font-size:18px}
+#spjald{position:absolute;z-index:3;left:12px;right:12px;bottom:12px;max-width:560px;margin:auto;background:var(--nott);border-radius:18px;box-shadow:0 0 0 1px var(--lina1),0 10px 30px rgb(10 12 24/.45);padding:12px 14px}
+#spjald.nytt{animation:kort-inn .28s var(--ut)}@keyframes kort-inn{from{opacity:0;transform:translateY(14px)}}
+#spjald .efst{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:start}#spjald strong{font:700 19px/1.2 var(--fyrirsogn)}#spjald small{display:block;font-size:15px;color:var(--ljost)}#spjald .loka{width:44px;height:44px;margin:-8px -8px 0 0;display:grid;place-items:center}
+#spjald .v{display:flex;gap:18px;margin:8px 0 12px;font-weight:700}#spjald .v span{display:flex;align-items:center;gap:6px}#spjald .v .b{color:var(--yellow)}#spjald .v .d{color:var(--peach)}#spjald .v .o{color:var(--daufur);font-weight:500}
+#spjald .tveir{display:grid;grid-template-columns:1fr 1fr;gap:8px}#spjald .btn{padding:8px 10px}
+#spjald .verd{font-size:21px;font-weight:700;text-align:right;color:var(--yellow);white-space:nowrap}#spjald .verd.d{color:var(--peach)}#spjald .verd small{font-size:14px;font-weight:500}
+#spjald .till{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;min-height:48px}
+.fest{position:sticky;top:-14px;z-index:2;background:var(--nott);margin:-14px -16px 12px;padding:10px 16px}
+.linkur{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;margin-bottom:16px;padding:8px 16px;border-radius:14px;background:var(--nott2);font-weight:700;text-align:left}.linkur .t{color:var(--yellow)}
+.lina{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;font-size:15px;color:var(--ljost)}.lina button{min-height:44px;padding:0 4px;color:var(--yellow);font-weight:700;white-space:nowrap}
+details summary{min-height:48px;display:flex;align-items:center;font-weight:700;color:var(--yellow);cursor:pointer}
+.undir{color:var(--ljost);font-size:16px}
+.val{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.val button,.rod button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--lina1);font-weight:700;transition:scale .16s var(--ut)}
+.val [aria-pressed=true]{color:var(--nott);box-shadow:none;--pilla:var(--yellow)}.val .d[aria-pressed=true]{--pilla:var(--peach)}
+.listi{list-style:none;margin:0;padding:0}.listi>li{border-top:1px solid var(--lina1)}.listi>li:first-child{border:0}
+.stadur{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;width:100%;text-align:left;padding:12px 0;align-items:center;min-height:64px}
+.stadur strong{font:700 17px/1.15 var(--fyrirsogn)}.stadur .verd{font-size:21px;font-weight:700;text-align:right;color:var(--yellow);white-space:nowrap}.stadur .verd.d{color:var(--peach)}.stadur .verd.o{color:var(--daufur);font-size:16px;font-weight:500}
+.stadur small{display:block;font-size:15.5px;color:var(--ljost);line-height:1.35}.stadur .verd small{font-size:14px;font-weight:500}
+.fyrst .stadur{background:var(--nott2);border-radius:14px;padding:14px;margin-bottom:6px}.fyrst+li{border:0!important}
+.takk{background:var(--nott2);border-radius:14px;padding:14px;margin:14px 0}
+.takk p+p{margin-top:6px}
+.klukka{margin:18px 0}.klukka label{display:flex;justify-content:space-between;font-weight:700}
+input[type=range]{width:100%;height:44px;accent-color:var(--yellow);margin:0}
+.plan{list-style:none;margin:10px 0 0;padding:0}.plan button{display:grid;grid-template-columns:52px 22px minmax(0,1fr) auto;gap:0 10px;width:100%;text-align:left;align-items:start;padding:4px 0 16px;min-height:60px}
+.plan time{font-weight:700}.plan .p{position:relative;align-self:stretch}.plan .p::before{content:"";position:absolute;left:4px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--yellow)}.plan .d .p::before{background:var(--peach)}
+.plan li:not(:last-child) .p::after{content:"";position:absolute;left:10px;top:23px;bottom:-19px;border-left:1.5px dashed var(--lina2)}
+.plan strong{font:700 19px/1.2 var(--fyrirsogn);display:block}.plan small{color:var(--ljost);font-size:15px}.plan .v{font-weight:700;color:var(--yellow)}.plan .d .v{color:var(--peach)}
+.rod{display:flex;gap:8px;margin-bottom:6px}.rod button{flex:1;font-size:15.5px;padding:0 6px}.rod [aria-pressed=true]{color:var(--yellow);--pilla:var(--land)}
+.verdin{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.verdin div{background:var(--nott2);border-radius:14px;padding:12px 14px}.verdin b{display:block;font-size:28px;line-height:1.15;color:var(--yellow)}.verdin .d b{color:var(--peach)}.verdin b.o{font-size:18px;color:var(--daufur)}.verdin small{font-size:15px;color:var(--ljost);display:block}
+.til{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:-8px 0 2px -6px;color:var(--yellow);font-weight:700}
+.adg{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.folk{padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}.folk strong{font:700 17px/1.2 var(--fyrirsogn);overflow-wrap:anywhere}.folk .tolur{display:flex;gap:12px;font-size:20px;font-weight:700}.tolur span{display:inline-flex;align-items:center;gap:3px}.tolur .b{color:var(--yellow)}.tolur .d{color:var(--peach)}.tolur .w{color:var(--vatn)}.tolur .t{width:21px;height:21px}
+.folk small{grid-column:1/-1;font-size:15.5px;color:var(--ljost)}
+.pinni.hola>i{inset:8px;display:grid;place-items:center;background:var(--hvitt);color:var(--nott);font:700 16px/1 var(--texti)}
+.vollur{display:block;width:100%;height:auto;border-radius:16px;margin-bottom:16px}
+.stor{width:100%;min-height:56px;font-size:19px;margin-top:14px}
+.andlitin{display:flex;flex-wrap:wrap;gap:10px 12px;margin:12px 0}.andlitin span{display:grid;justify-items:center;gap:3px;width:62px;font-size:15px;line-height:1.15;text-align:center;overflow-wrap:anywhere}.andlitin .andlit{width:50px;height:50px}.andlitin .ekki{opacity:.4}
+.holur .lokid{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:6px 6px 6px 14px}.holur .lokid .hh{grid-template-columns:32px minmax(0,1fr);min-height:48px}.holur .lokid .nr{width:32px;height:32px;font-size:16px;background:var(--opid)}.lokid .lg{min-height:48px;padding:0 12px;color:var(--yellow);font-weight:700}
+.holur{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}.holur>li{background:var(--nott2);border-radius:16px;padding:14px}.holur>li.nu{background:var(--land)}
+.hh{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:0 12px;align-items:center;width:100%;text-align:left}.hh .nr{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--hvitt);color:var(--nott);font-weight:700;font-size:20px}.hh strong{display:block;font:700 17px/1.15 var(--fyrirsogn)}.hh small{display:block;font-size:15.5px;color:var(--ljost);line-height:1.35}.hh .par{font-weight:700;font-size:20px;color:var(--yellow);text-align:right;white-space:nowrap}.hh .par small{font-weight:500}
+.holur .skra{margin:-2px 0 -10px}.sopar{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:10px;align-items:center;margin-top:14px;text-align:center}.sopar button{height:56px;border-radius:14px;background:var(--nott);display:grid;place-items:center;transition:scale .16s var(--ut)}.sopar button:active{scale:.95}.sopar b{display:block;font-size:34px;line-height:1.05}.sopar small{font-size:16px;color:var(--yellow);font-weight:700}
+.stig{width:100%;border-collapse:collapse;margin-top:10px;font-size:18px}.stig th{font-weight:500;font-size:15px;color:var(--ljost);padding:4px 2px}.stig td{padding:7px 2px;text-align:center;border-top:1px solid var(--lina1)}.stig td:first-child,.stig th:first-child{text-align:left}.stig td:first-child div{display:flex;align-items:center;gap:9px;font:700 17px/1.15 var(--fyrirsogn);overflow-wrap:anywhere}.stig td:last-child{font-weight:700;color:var(--yellow);font-size:20px;text-align:right}.stig th:last-child{text-align:right}
+.blad{position:fixed;inset:auto 0 0;width:100%;max-width:640px;margin:0 auto;max-height:86%;border-radius:18px 18px 0 0;padding:18px 16px 24px;overflow-y:auto;overscroll-behavior:contain}
+.teghaus{display:flex;justify-content:space-between;align-items:center}.teghaus h2{margin:0!important}.teghaus button{width:48px;height:48px;margin:-6px -8px -6px 0;display:grid;place-items:center}
+.fjoldi{display:grid;grid-template-columns:minmax(0,1fr) 48px 44px 48px;gap:6px;align-items:center;padding:6px 0}.fjoldi b{text-align:center;font-size:22px}.fjoldi button{height:48px;border-radius:14px;background:var(--land);display:grid;place-items:center;transition:scale .16s var(--ut)}.fjoldi button:active{scale:.95}.fjoldi button:disabled{opacity:.35}.fjoldi>span{display:flex;align-items:center;gap:8px;font-weight:700}.fjoldi .b{color:var(--yellow)}.fjoldi .d{color:var(--peach)}.fjoldi .w{color:var(--vatn)}
+#teg .fjoldi{margin-top:8px;padding:8px 8px 8px 14px;border-radius:16px;background:var(--nott)}
+#tegl h3{font-size:16px;margin:18px 0 8px;color:var(--ljost)}.flogur{display:flex;flex-wrap:wrap;gap:8px}.flogur button{min-height:44px;padding:6px 14px;border-radius:999px;background:var(--land);font-weight:500;text-align:left;transition:scale .16s var(--ut)}.flogur button:active{scale:.96}.flogur .ann{background:var(--yellow);color:var(--nott);font-weight:700}.flogur.d .ann{background:var(--peach)}.flogur [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--yellow)}
+#tega>div{display:flex;gap:8px}#tega .btn{flex:none}
+.leiklisti{list-style:none;margin:14px 0 0;padding:0}.leiklisti li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--lina1);font-size:17px;font-weight:700}.leiklisti li.adal{color:var(--yellow)}.leiklisti time{font-weight:500;color:var(--ljost)}
+.leiklisti li{padding:8px 0!important}#naestl{margin-top:10px}#naestl .stadur{border-top:1px solid var(--lina1)}#naestl .hola-n{color:var(--yellow);font-weight:700;margin:10px 0 2px}
+#leikir h3{font-size:16px;margin:18px 0 2px;color:var(--ljost)}.leikstadir{list-style:none;margin:0;padding:0}.leikstadir li+li{border-top:1px solid var(--lina1)}.leikstadir button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 0;text-align:left}.leikstadir strong{display:block;font-size:17px;line-height:1.25}.leikstadir small{color:var(--ljost);font-size:14.5px}.leikstadir .st{font-size:15px}
+dialog textarea{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--lina2);background:var(--nott);color:inherit;font:inherit;resize:vertical}#skilav{display:flex;flex-wrap:wrap;gap:8px}#skilav button{display:flex;align-items:center;gap:8px;min-height:48px;padding:5px 14px 5px 6px;border-radius:999px;background:var(--land);font-weight:700}#skilav [aria-pressed=true]{background:var(--yellow);color:var(--nott)}#skilal h3{font-size:17px;margin:20px 0 4px}
+#skila{background:var(--yellow);color:var(--nott);text-align:center;padding:26px 22px 22px}#skila h2{font-size:25px;line-height:1.25;margin:0 0 6px;text-wrap:balance}#skila .btn{background:var(--nott);color:var(--hvitt)}#skilaf{display:flex;justify-content:center;margin-bottom:16px}#skilaf .andlit{width:104px;height:104px;box-shadow:0 0 0 4px var(--nott)}#skilaf .andlit+.andlit{margin-left:-14px}
+.olvm{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center;margin:14px 0 10px}.olvm .andlit{width:84px;height:84px}.olvm b{display:block;font-size:20px;line-height:1.2;color:var(--ljost)}.olvm strong{display:block;font-size:28px;line-height:1.15;letter-spacing:-.02em;color:var(--yellow);min-height:33px;overflow-wrap:anywhere}
+.olvs{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:12px;align-items:center}.olvs button{height:48px;border-radius:14px;background:var(--nott);display:grid;place-items:center;transition:scale .16s var(--ut)}.olvs button:active{scale:.95}#olvt{min-height:46px;margin-top:6px}
+.stiga{grid-column:2/-1;font-size:15px;color:var(--ljost)}.stiga b{color:var(--hvitt)}.maelir{display:block;height:8px;margin-top:6px;border-radius:4px;background:var(--land);overflow:hidden}.maelir u{display:block;height:100%;border-radius:4px;background:var(--yellow)}.maelir u.hatt{background:var(--bradum)}
+.kostir{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.kostir .btn{padding:8px 10px;min-height:54px}
+.rulla{overflow-x:auto}.rulla .stig td,.rulla .stig th{min-width:34px}.rulla .stig :is(td,th):first-child{position:sticky;left:0;background:var(--nott);min-width:112px;padding-right:8px;z-index:1}.rulla .stig :is(td,th):last-child{position:sticky;right:0;background:var(--nott);padding-left:8px;min-width:48px}
+.reglur{margin:8px 0 0;padding-left:20px;color:var(--ljost)}.reglur li{margin:4px 0}
+.sam{display:flex;gap:22px;margin:10px 0 6px}.sam .tolur{display:flex;gap:22px;font-size:30px;font-weight:700}.sam .t{width:28px;height:28px}
+.skra{display:flex;justify-content:space-between;align-items:center;gap:10px}.skra .tv{display:flex;flex:none}.skra button{min-height:44px;padding:0 10px;color:var(--yellow);font-weight:700}
+footer{flex:none;z-index:5;background:var(--nott);box-shadow:0 -1px 0 var(--lina1);padding:8px 12px max(4px,env(safe-area-inset-bottom))}
+#telja{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:616px;margin:auto}#telja button{display:grid;justify-items:center;align-content:center;gap:1px;min-height:54px;padding:4px;border-radius:14px;background:var(--yellow);color:var(--nott);transition:scale .16s var(--ut)}#telja .d{background:var(--peach)}#telja .w{background:var(--vatn)}#telja .s{background:none;box-shadow:inset 0 0 0 1.5px var(--lina2);color:var(--hvitt)}#telja .s b{color:var(--yellow)}
+#telja b{display:flex;align-items:center;gap:5px;font-size:19px;line-height:1.15}#telja b i{display:inline-block;font-style:normal}#telja b .t{width:20px;height:20px}#telja span{font-size:13px;font-weight:700;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#flipar{display:grid;grid-template-columns:repeat(4,1fr);max-width:616px;margin:4px auto 0}#flipar button{display:grid;justify-items:center;align-content:center;gap:1px;min-height:50px;font-size:13px;font-weight:700;color:var(--daufur)}#flipar [aria-current]{color:var(--yellow)}#flipar,.rod,.val{isolation:isolate}#flipar button{position:relative;transition:color .25s ease,scale .16s var(--ut)}#flipar [aria-current]::before{content:"";position:absolute;z-index:-1;left:50%;top:2px;width:60px;height:30px;margin-left:-30px;border-radius:15px;background:var(--land)}
+#hvar b{color:var(--hvitt)}
+#tost{position:fixed;left:50%;bottom:132px;z-index:9;display:flex;align-items:center;gap:14px;max-width:calc(100% - 24px);width:max-content;padding:6px 8px 6px 18px;min-height:52px;border-radius:14px;background:var(--hvitt);color:var(--nott);font-weight:500;box-shadow:0 8px 28px rgb(10 12 24/.5);translate:-50% 0;transform:translateY(16px);opacity:0;pointer-events:none;transition:transform .3s var(--ut),opacity .2s var(--ut)}
+#tost.a{transform:none;opacity:1}#tost.a button{pointer-events:auto}#tost button{min-height:44px;padding:0 12px;font-weight:700;color:#8e4f35}
+dialog{width:min(420px,calc(100% - 32px));border:0;border-radius:18px;background:var(--nott2);color:var(--hvitt);padding:22px;box-shadow:0 24px 60px rgb(10 12 24/.6)}dialog::backdrop{background:rgb(16 18 32/.7)}
+dialog h2{font-size:22px;margin-bottom:8px}dialog label{display:block;font-weight:700;margin:14px 0 6px}dialog input{width:100%;min-height:50px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--lina2);background:var(--nott);font-size:18px}
+
+.btn:active,#telja button:active,#takkar button:active,.val button:active{scale:.97}.pinni:active>i{scale:.85}
+#hver{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border-radius:0;overflow-y:auto;overscroll-behavior:contain;background:var(--nott);padding:22px max(16px,calc(50% - 460px)) 28px}
+
+#hver h1{font-size:34px;color:var(--yellow);outline:0}#hverp{margin-top:4px;font-size:18px;color:var(--ljost)}
+#loka{position:absolute;right:12px;top:16px;width:48px;height:48px;display:grid;place-items:center}
+#nofn,#stjorn{list-style:none;margin:18px 0 0;padding:0}#nofn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(min-width:680px){#nofn{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#nofn li{animation:inn .35s var(--ut) both;animation-delay:calc(var(--i)*35ms)}@keyframes inn{from{opacity:0;transform:translateY(10px) scale(.97)}}
+.kall{position:relative;display:flex;flex-direction:column;width:100%;height:100%;border-radius:18px;overflow:hidden;background:var(--nott2);text-align:left;transition:scale .16s var(--ut)}
+.kall:active{scale:.97}.kall .fig{display:block;width:100%;height:134px;padding-top:8px;background:var(--lit)}
+.kall span{display:block;padding:8px 12px 10px}.kall strong{display:block;font:700 17px/1.1 var(--fyrirsogn);overflow-wrap:anywhere}.kall small{font-size:15px;color:var(--ljost)}
+.kall[aria-pressed=true]{box-shadow:0 0 0 3px var(--nott),0 0 0 6px var(--yellow)}.kall[aria-pressed=true] strong{color:var(--yellow)}
+.titr{animation:titra .12s linear infinite alternate}@keyframes titra{from{transform:translate(-1px,.5px)}to{transform:translate(1px,-.5px)}}
+#nytt{border-top:1px solid var(--lina1);margin-top:24px}#nytt summary{min-height:48px;display:flex;align-items:center;color:var(--yellow);font-weight:700;cursor:pointer}#nytt form>div{display:flex;gap:8px;margin-bottom:6px}#nytt .btn{flex:none;padding:8px 16px}#nytt label{margin-top:0}
+#stjorn li{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--lina1)}#stjorn .x{min-height:48px;padding:0 10px;color:var(--peach);font-weight:700}
+.andlit{display:block;flex:none;width:36px;height:36px;border-radius:50%;overflow:hidden;background:var(--lit)}.andlit .fig{display:block;width:100%;height:100%}.andlit .titr{animation:none}
+.folk{grid-template-columns:44px minmax(0,1fr) auto!important}.folk .andlit{width:44px;height:44px;grid-row:1/4;align-self:start}.folk small{grid-column:2/-1!important}
+#eg:has(.andlit){padding-left:5px}.pinni em .andlit{width:30px;height:30px;box-shadow:0 0 0 2px var(--hvitt)}.pinni em>*+*{margin-left:-9px!important}
+.undir a{color:var(--yellow);font-weight:700}
+.villa{color:var(--peach);font-size:16px;margin-top:8px}
+/* ---------- Mýkt: sömu ferlar og á Ormstungusíðunni ---------- */
+:root{--milli:cubic-bezier(.77,0,.175,1);--mjukt:cubic-bezier(.45,0,.2,1)}
+/* Gluggar opnast og lokast með sömu hreyfingu; lokun er styttri en opnun */
+dialog{position:fixed;inset:0;margin:auto;height:fit-content;max-height:calc(100% - 32px);z-index:20;opacity:0;transform:scale(.97) translateY(8px);pointer-events:none;transition:opacity .18s ease,transform .18s var(--ut),overlay .18s allow-discrete,display .18s allow-discrete}
+dialog[open]{opacity:1;transform:none;pointer-events:auto;transition:opacity .24s ease,transform .32s var(--ut),overlay .32s allow-discrete,display .32s allow-discrete}
+dialog::backdrop{opacity:0;transition:opacity .2s ease,overlay .2s allow-discrete,display .2s allow-discrete}dialog[open]::backdrop{opacity:1;transition-duration:.3s}
+@starting-style{dialog[open]{opacity:0;transform:scale(.97) translateY(8px)}dialog[open]::backdrop{opacity:0}}
+.blad{inset:auto 0 0;margin:0 auto;max-height:86%;opacity:1;transform:translateY(100%);transition:transform .28s var(--skuffa),overlay .28s allow-discrete,display .28s allow-discrete}
+.blad[open]{transition:transform .46s var(--skuffa),overlay .46s allow-discrete,display .46s allow-discrete}@starting-style{.blad[open]{opacity:1;transform:translateY(100%)}}
+#hver,#kvedja{max-height:none;height:100%;margin:0;transform:none}#hver{transition-duration:.25s}@starting-style{#hver[open],#kvedja[open]{opacity:1;transform:none}}
+#sida{transition:opacity .22s ease,display .22s allow-discrete}#sida[hidden]{opacity:0;pointer-events:none}@starting-style{#sida{opacity:0}}
+.val button,.rod button{position:relative;transition:color .2s ease,scale .16s var(--ut)}.val [aria-pressed=true]::before,.rod [aria-pressed=true]::before{content:"";position:absolute;inset:0;z-index:-1;transform-origin:0 0;border-radius:12px;background:var(--pilla)}
+.stadur,.linkur,.til,.loka,.till,.hh,.leikstadir button,.lina button,.skra button,.teghaus button,#loka,#skilav button{transition:scale .16s var(--ut),background-color .2s ease}
+:is(.stadur,.linkur,.til,.till,.hh,.leikstadir button,.lina button,#flipar button,#skilav button):active{scale:.98}:is(.loka,.skra button,.teghaus button,#loka):active{scale:.92}
+.btn,.flogur button,.fjoldi button{transition:scale .16s var(--ut),background-color .2s ease,opacity .2s ease}
+.pinni>i{transition:scale .2s var(--ut),box-shadow .28s ease,background-color .28s ease}.pinni[aria-pressed=true]>i{scale:1.12}
+@supports selector(::details-content){:root{interpolate-size:allow-keywords}details::details-content{height:0;opacity:0;overflow:clip;transition:height .42s var(--mjukt),opacity .3s ease,content-visibility .42s allow-discrete}details[open]::details-content{height:auto;opacity:1}}
+.fjorir{gap:6px}.fjorir button{flex:1 1 auto;font-size:15px;padding:0 4px;white-space:nowrap}
+.hh-l{display:block;font-size:15.5px;line-height:1.35;color:var(--ljost)}.hh-l.nu,#spjald .hh-l.nu{color:var(--yellow);font-weight:700}
+.hhh{font-size:16px!important;color:var(--ljost);margin:20px 0 2px}.stadur.hhr{gap:0 12px;align-items:start}.hhv{text-align:right;font-weight:700;font-size:17px;line-height:1.35;white-space:nowrap}.hhv span{display:block}.hhv .b{color:var(--yellow)}.hhv .d{color:var(--peach)}.hhv .bid{color:var(--daufur);font-weight:500}.hhv small{margin-top:2px}
+.hht{position:relative;grid-column:1/-1;display:block;height:14px;margin-top:8px;border-radius:4px;background:var(--nott2)}.hht u{position:absolute;height:6px;border-radius:3px;background:var(--yellow)}.hht .b{top:0}.hht .d{bottom:0;background:var(--peach)}.hht s{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;border-radius:1px;background:var(--hvitt)}
+.hhs{white-space:nowrap;margin-right:16px}.hhs::before{content:"";display:inline-block;width:14px;height:6px;border-radius:3px;margin:0 6px 3px 0;background:var(--yellow)}.hhs.d::before{background:var(--peach)}
+/* Kveðjan: litur figúrunnar opnast í hring út frá kortinu sem var valið */
+#kvedja{width:100%;max-width:none;padding:24px;border-radius:0;background:var(--lit);color:var(--nott);box-shadow:none;overflow:hidden;cursor:pointer}#kvedja::backdrop{background:none}#kvedja{transition:opacity .4s ease,overlay .4s allow-discrete,display .4s allow-discrete}
+#kvedja>div{height:100%;display:grid;align-content:center;justify-items:center;gap:22px;text-align:center}#kvedja .fig{display:block;width:min(74vw,320px,44vh);height:auto}#kvedja h2{font-size:clamp(34px,10vw,54px);line-height:1.05;margin:0;max-width:11ch;outline:0}#kvedja .btn{background:var(--nott);color:var(--hvitt);min-width:180px}#kvedja.dokk{color:var(--hvitt)}#kvedja.dokk .btn{background:var(--hvitt);color:var(--nott)}
+@media(prefers-reduced-motion:reduce){#nofn li,.titr,#fundur,#spjald.nytt{animation:none}*,*::before{scale:none!important}dialog,dialog[open],.blad,.blad[open]{transform:none;transition-duration:.15s}.blad{opacity:0}.blad[open]{opacity:1}@starting-style{dialog[open]{opacity:0;transform:none}}#tost{transition:opacity .2s;transform:none}details::details-content{transition:none}}
+</style>
+<section id="sida" hidden><div id="efni" tabindex="-1"></div></section>
+<div id="spjald"></div>
+</main>
+<footer><div id="telja"></div><nav id="flipar" aria-label="Síður"><button data-f="kort"><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20"/></svg>Kort</button><button data-f="barir"><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h11v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM16 11h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2M5 8V4h11v4"/></svg>Barir</button><button data-f="golf"><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20V3l10 4-10 4M5 20h12"/></svg>Golf</button><button data-f="hopur"><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2.2.8 3.5 2.7 3.5 5.5"/></svg>Hópur</button></nav></footer>
+<div id="tost" role="status"><span></span><button>Afturkalla</button></div>
+<dialog id="hver" aria-labelledby="hverh"><button id="loka" aria-label="Loka" hidden><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h1 id="hverh" tabindex="-1" autofocus>Hver ert þú?</h1><p id="hverp">Veldu þína figúru til að byrja röltið 2. janúar.</p><ul id="nofn"></ul><p class="undir" style="margin-top:16px;font-size:15px">Síðan vistar IP-tölu tækisins í 14 daga til að muna hver þú ert.</p><details id="nytt" hidden><summary>Breyta hópnum</summary><form><label for="nafn">Bæta við þátttakendum</label><div><input id="nafn" maxlength="300" autocomplete="off" placeholder="Jón, Gunna"><button class="btn">Bæta við</button></div><p class="undir">Aðeins þú sérð þetta. Kommur á milli nafna.</p><p class="villa" id="nvilla" role="alert" hidden></p></form><ul id="stjorn"></ul></details></dialog>
+<dialog id="kvedja" aria-labelledby="kvedjah"><div><span id="kvedjaf"></span><h2 id="kvedjah" tabindex="-1" autofocus>Gerum okkur glaðan dag.</h2><button class="btn">Skál!</button></div></dialog>
+<dialog id="teg" class="blad" aria-labelledby="tegh"><div class="teghaus"><h2 id="tegh"></h2><button data-loka aria-label="Loka"><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="fjoldi" id="tegf"><span>Komið í kvöld</span><button data-teg="-" aria-label="Fækka um einn"><svg class="t" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><b class="num" id="tegn" aria-live="polite"></b><button data-teg="+" aria-label="Fjölga um einn"><svg class="t" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<div id="tegl"></div><form id="tega"><label for="tegi">Eitthvað annað</label><div><input id="tegi" maxlength="24" autocomplete="off" placeholder="Skrifaðu heitið"><button class="btn">Skrá</button></div></form></dialog>
+<dialog id="olv" aria-labelledby="olvh"><h2 id="olvh">Hvernig er staðan?</h2><div class="olvm"><span id="olva"></span><div aria-live="polite"><b id="olvn" class="num"></b><strong id="olvo"></strong></div></div>
+<div class="olvs"><button id="olvm" aria-label="Lægra stig"><svg class="t" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><input type="range" id="olvr" min="0" max="37" step="1" aria-label="Stig ölvunar"><button id="olvp" aria-label="Hærra stig"><svg class="t" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div><p id="olvt" class="undir"></p>
+<div class="adg"><button class="btn" id="olvv">Merkja</button><button class="btn alt" data-loka>Sleppa núna</button></div></dialog>
+<dialog id="skila" aria-labelledby="skilat"><div id="skilaf"></div><h2 id="skilat"></h2><button class="btn stor" data-loka>Skál!</button></dialog>
+<dialog id="skilab" class="blad" aria-labelledby="skilabh"><div class="teghaus"><h2 id="skilabh">Ný skilaboð</h2><button data-loka aria-label="Loka"><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><form><label for="skilai">Skilaboð til hópsins</label><textarea id="skilai" maxlength="160" rows="3" placeholder="Oddur kaupir næsta round!"></textarea><p style="font-weight:700;margin:14px 0 6px">Hvaða andlit fylgja? (má sleppa)</p><div id="skilav"></div><p class="villa" id="skilavi" role="alert" hidden></p><button class="btn stor">Bæta við</button><p class="undir" style="margin-top:10px">Birtist einu sinni hjá öllum á óvæntum tíma 2. janúar. Ef þú bætir við á röltinu kemur það innan rúms klukkutíma.</p></form><div id="skilal"></div></dialog>
+<dialog id="naestu" aria-labelledby="naesth"><h2 id="naesth">Hvert næst?</h2><p class="undir" id="naestp"></p><div id="naestl"></div><div class="adg"><button class="btn" id="naestk">Sýna á korti</button><button class="btn alt" data-loka>Loka</button></div></dialog>
+<dialog id="leikir" aria-labelledby="leikh"><h2 id="leikh">Fleiri leikir að byrja</h2><p class="undir">Enska úrvalsdeildin kl. 15:00</p><ul class="leiklisti" id="leikl"></ul><div id="leiks"></div><button class="btn stor" data-loka>Loka</button></dialog>
+<dialog id="hitt" aria-labelledby="hitth"><h2 id="hitth"></h2><p class="undir">Allir í hópnum sjá þetta efst í appinu.</p><div class="kostir"><button class="btn" data-m="0">Núna</button><button class="btn" data-m="15">Eftir 15 mín.</button><button class="btn" data-m="30">Eftir 30 mín.</button><button class="btn" data-m="60">Eftir klukkutíma</button></div><button class="btn alt stor" data-loka>Hætta við</button></dialog>
+<dialog id="laga" aria-labelledby="lagah"><form><h2 id="lagah"></h2><p class="undir" id="lagat"></p><label for="vb">Bjór, kr.</label><input id="vb" inputmode="numeric" autocomplete="off"><label for="vd">Drykkur, kr.</label><input id="vd" inputmode="numeric" autocomplete="off"><p class="villa" id="lvilla" role="alert" hidden></p><div class="adg"><button class="btn">Vista verð</button><button class="btn alt" type="button" data-loka>Hætta við</button></div></form></dialog>
+<script src="stillingar.js"></script>
+<script src="tenging.js"></script>
+<script src="kort.js"></script>
+<script src="figurur.js"></script>
+<script>
+{
+/* ---------- Staðir. Tímar eru klukkustundir; 27 = kl. 3 um nóttina. h = happy hour [frá, til, verð], hh = tími þekktur en verðið ekki, r = venjulegt verð ---------- */
+const B=[
+{id:"stukan",n:"Stúkan",a:"Hverfisgata 40a",la:64.1461205,lo:-21.9281012,o:[12,25],b:{h:[[12,19,1200]]},d:{},pl:1,f:"Leikurinn er á dagskrá hjá þeim kl. 12:30",t:"Pool, píla og margir skjáir. Happy hour frá opnun til 19.",c:"10. sept., dagskrá 26. des."},
+{id:"enski",n:"English Pub",a:"Austurstræti 12a",la:64.1476705,lo:-21.9394499,o:[12,28],b:{h:[[16,19,1100]],r:1800},d:{h:[[16,19,2600]],r:3400},pl:1,f:"Enska úrvalsdeildin á fimm risaskjám með fullu hljóði",t:"Klassískur breskur pöbb, líka kallaður Enski barinn. Lifandi tónlist öll kvöld.",c:"vefur staðarins, 26. des."},
+{id:"rontgen",n:"Röntgen",a:"Hverfisgata 12",la:64.1470857,lo:-21.9327428,o:[16,27],b:{h:[[16,20,1000]],r:1800},d:{h:[[16,20,1800]],r:3400,m:"Spritz eða G&T á happy hour"},t:"Einn vinsælasti bar miðbæjarins. Kokteilar, plötusnúðar og dans þegar líður á kvöldið.",c:"vefur Röntgen, 26. des."},
+{id:"irishman",n:"The Irishman",a:"Klapparstígur 27",la:64.146126,lo:-21.928798,o:[12,27],b:{h:[[12,19,1100]],r:1800},d:{r:3400},f:"Sýnir stóru leikina og setur leik á skjáinn ef beðið er um það",t:"Írskur pöbb með pílukasti og lifandi tónlist. Kokteilar eru ekki á happy hour.",c:"vefur staðarins, 26. des."},
+{id:"kokteil",n:"Kokteilbarinn",a:"Klapparstígur 28",la:64.1460395,lo:-21.9292933,o:[14,25],b:{h:[[14,18,1300]]},d:{h:[[14,18,2400]]},t:"Kokteilar í anda þriðja áratugarins. Spritz á 1.800 kr. á happy hour.",c:"15. des."},
+{id:"vedur",n:"Veður",a:"Klapparstígur 33",la:64.1455093,lo:-21.929231,o:[14,26],b:{h:[[14,19.58,950]]},d:{h:[[19,21,2300]]},t:"Notalegur hverfisbar. Happy hour á bjór til 19:35 og á kokteilum 19–21.",c:"6. des."},
+{id:"sky",n:"SKÝ",a:"Ingólfsstræti 1, 8. hæð",la:64.149089,lo:-21.9308789,o:[15,25],b:{h:[[16,18,1100],[20,24,1100]]},d:{h:[[16,18,1690],[20,24,1690]]},t:"Þakbar með útsýni yfir Faxaflóa og Hörpu.",c:"15. des."},
+{id:"prikid",n:"Prikið",a:"Bankastræti 12",la:64.1465459,lo:-21.9336412,o:[10,27],b:{h:[[16,20,900]]},d:{},t:"Einn elsti staður bæjarins. Matur líka, ef einhver þarf samloku.",c:"10. sept."},
+{id:"tipsy",n:"Tipsý",a:"Hafnarstræti 1–3",la:64.1483664,lo:-21.9404617,o:[16,26],b:{h:[[16,19,1190]]},d:{h:[[16,19,1695]]},t:"Tipsý-kokteilar á hálfvirði á happy hour.",c:"24. okt."},
+{id:"dubliner",n:"The Dubliner",a:"Naustin 1",la:64.148565,lo:-21.9402967,o:[11,28.5],b:{h:[[12,21,1000]]},d:{h:[[12,21,1990]]},f:"Vinsæll til að horfa á íþróttir",t:"Írskur pöbb með löngu happy hour og lifandi tónlist.",c:"22. sept."},
+{id:"litli",n:"Litli Dubliner",a:"Frakkastígur 9",la:64.1450993,lo:-21.9246262,o:[11,27],b:{h:[[12,21,1000]]},d:{h:[[12,21,2500]]},f:"Góður til að horfa á íþróttir",t:"Lítill og notalegur írskur pöbb.",c:"10. sept."},
+{id:"lebowski",n:"Lebowski Bar",a:"Laugavegur 20a",la:64.1456833,lo:-21.9296444,o:[11,28.5],b:{r:1400},d:{r:2200},f:"Stóru íþróttaviðburðirnir á öllum skjám",t:"24 tegundir af White Russian. Happy hour er 16–19 en verðið er ekki skráð.",hh:[[16,19]],c:"ágúst"},
+{id:"kaldi",n:"Kaldi Bar",a:"Laugavegur 20a",la:64.145653,lo:-21.9294812,o:[12,27],b:{h:[[16,19,950]]},d:{},t:"Kaldi á krana, meðal annars dökkur og IPA.",c:"10. sept."},
+{id:"bar22",n:"22 Bar",a:"Laugavegur 22",la:64.1456197,lo:-21.9292085,o:[12,26],b:{h:[[12,20,1200]]},d:{h:[[17,20,2300]],m:"Spritz"},t:"Karókí, spil og lifandi tónlist.",c:"24. okt."},
+{id:"elly",n:"Ellý",a:"Laugavegur 12",la:64.1460231,lo:-21.9310574,o:[12,26],b:{h:[[12,20,1200]]},d:{},t:"Karókí og lifandi tónlist. Happy hour strax frá hádegi.",c:"15. des."},
+{id:"kaffi",n:"Kaffibarinn",a:"Bergstaðastræti 1",la:64.145878,lo:-21.931145,o:[15,28.5],b:{h:[[15,20,1100]],r:1500},d:{h:[[15,23,2350]]},t:"Klassíkin. Kokteilar á tilboði alveg til 23, plötusnúðar um kvöldið.",c:"15. des."},
+{id:"bingo",n:"Bingó Drinkery",a:"Skólavörðustígur 8",la:64.145842,lo:-21.9325409,o:[16,25],b:{h:[[16,19,1200]]},d:{h:[[16,19,1800]]},t:"Borðspil, íslenskt handverksöl og kokteilar.",c:"15. des."},
+{id:"daisy",n:"Daisy",a:"Ingólfsstræti 8",la:64.1461523,lo:-21.9342913,o:[17,27],b:{h:[[17,19,1200]]},d:{h:[[17,19,2400]]},t:"Lítill kokteilbar með klassíska drykki og samlokur.",c:"15. des."},
+{id:"lemmy",n:"Lemmy",a:"Austurstræti 20",la:64.1474041,lo:-21.9377842,o:[11.75,26],b:{h:[[12,19,1200]]},d:{},t:"Rokkbar í einu elsta húsi bæjarins. Fiskur og franskar ef hungrið sverfur að.",c:"28. nóv."},
+{id:"gilli",n:"Gilligogg",a:"Austurstræti 12a",la:64.1475719,lo:-21.9390415,o:[14,27],b:{h:[[16,19,1300]]},d:{h:[[16,19,2200]]},t:"Kokteila- og vínbar við Austurvöll.",c:"10. sept."},
+{id:"jungle",n:"Jungle",a:"Austurstræti 9",la:64.1478928,lo:-21.9395064,o:[16,26],b:{h:[[16,19,1200]]},d:{h:[[16,19,2400]]},t:"Skapandi kokteilar, dansað þegar líður á kvöldið.",c:"15. des."},
+{id:"skuli",n:"Skúli Craft Bar",a:"Aðalstræti 9",la:64.147554,lo:-21.9416145,o:[12,25],b:{h:[[12,19,1100]]},d:{},t:"Handverksbjór, íslenskur og erlendur.",c:"21. des."}
+];
+const BOLTI=B.filter(b=>b.f);
+const LEIKIR=["Liverpool – Coventry","Arsenal – Ipswich","Nottingham Forest – Fulham","Sunderland – Hull"];// kl. 15:00 laugardaginn 2. janúar
+const leiklisti=()=>LEIKIR.map((l,i)=>`<li class="${i?"":"adal"}"><span>${l}</span><time>15:00</time></li>`).join("");
+const GOTUR=[["Hverfisgata",697,592,27],["Hverfisgata",1175,815,27],["Laugavegur",1095,902,27],["Lækjargata",530,570,-52],["Austurstræti",325,550,20],["Bankastræti",628,690,27],["Skólavörðustígur",785,822,58],["Klapparstígur",1047,815,-74],["Ingólfsstræti",829,435,-68],["Geirsgata",205,192,27],["Tryggvagata",300,388,27],["Hafnarstræti",292,463,19],["Aðalstræti",87,520,-70],["Frakkastígur",1405,870,-65],["Arnarhóll",705,468,0,1],["Tjörnin",100,1077,0,1],["Harpa",758,75,0,1]];
+const by=Object.fromEntries(B.map(b=>[b.id,b])),$=s=>document.querySelector(s),kyrrt=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const IK={b:'<svg class="t" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h11v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM16 11h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2M9 12v5M12 12v5M5 8a2.5 2.5 0 0 1 2-4 3.500 3.500 0 0 1 6 0 2.500 2.500 0 0 1 3 4"/></svg>',d:'<svg class="t" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-8 8zM12 13v7M8 20h8M14 8l4-6"/></svg>',w:'<svg class="t" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 10 12 3 12 3z"/></svg>'};
+const HEITI={b:"Bjór",d:"Drykkur",w:"Vatn"};
+const kr=n=>String(n).replace(/\B(?=(\d{3})+$)/g,".")+" kr.";
+const kl=h=>{const m=Math.round(h*60);return String(Math.floor(m/60)%24).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+const klT=t=>new Date(t).toISOString().slice(11,16);// Ísland er á UTC
+
+/* ---------- Geymsla í þessum síma ---------- */
+const lesa=(k,v)=>{try{return JSON.parse(localStorage.getItem("rolt."+k))??v}catch{return v}},geyma=(k,v)=>{try{localStorage.setItem("rolt."+k,JSON.stringify(v))}catch{}};
+let sidFra=lesa("sidFra",null),eg=null,folk={},uid=null,db=null,eigandi=false,tenging="bid",flipi="kort",valinn=null,nanar=null,stadasyn=null,hopsyn="hop",opidEing=false,synaKl=false,rada="naer",villKind=null,profun=lesa("klukka",12.5);
+
+/* ---------- Klukka: rauntími á röltdaginn, annars sleðinn ---------- */
+const DAGUR=Date.UTC(2027,0,2),raun=()=>(Date.now()-DAGUR)/36e5,erLive=()=>raun()>=11&&raun()<=29;
+const nu=()=>erLive()?raun():profun;
+
+/* ---------- Fjarlægðir og verð ---------- */
+const N=2**25,S=1527/1920,O=[14731970.871751113,8916587.727820229];
+for(const b of B){const r=b.la*Math.PI/180;b.x=((b.lo+180)/360*N-O[0])*S;b.y=((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*N-O[1])*S}
+const metrar=(p,q)=>{if(!p)return null;const k=Math.PI/180,dy=(q.la-p.la)*k,dx=(q.lo-p.lo)*k*Math.cos(p.la*k);return Math.round(Math.hypot(dx,dy)*6371000*1.3/10)*10};
+const min=m=>m?Math.max(1,Math.round(m/80)):0,leid=m=>m?`um ${m} m, ${min(m)} mín.`:"þú ert hér";
+const opid=(b,t)=>t>=b.o[0]&&t<b.o[1];
+/* Grænt: opið. Appelsínugult: opnar innan klukkustundar. Rautt: lokað. Textinn segir alltaf það sama og liturinn */
+const stada=(b,t=nu())=>opid(b,t)?"opid":t<b.o[0]&&b.o[0]-t<=1?"bradum":"lokad";
+const stadaTexti=(b,t=nu())=>({opid:`Opið til ${kl(b.o[1])}`,bradum:`Opnar ${kl(b.o[0])}`,lokad:t<b.o[0]?`Lokað, opnar ${kl(b.o[0])}`:"Lokað"})[stada(b,t)],merki=b=>`<span class="st ${stada(b)}">${stadaTexti(b)}</span>`;
+/* Verð sem hópurinn leiðréttir: verd/{bar}.{b|d}.{glugginn}, þar sem glugginn er happy hour (h12) eða fullt verð (r) */
+let rett=lesa("verd",{});
+const leidr=(b,k,g)=>{const x=rett[b.id]?.[k]?.[g];return x&&+x.p>=100&&+x.p<=30000?{p:+x.p,t:+x.t||0,pid:x.pid}:null},gluggi=(b,k,t)=>{const h=(b[k].h||[]).find(h=>t>=h[0]&&t<h[1]);return h?"h"+h[0]:"r"};
+const verd=(b,k,t)=>{const v=b[k],hs=(v.h||[]).map(h=>[h[0],h[1],leidr(b,k,"h"+h[0])?.p||h[2]]),h=hs.find(h=>t>=h[0]&&t<h[1]),l=leidr(b,k,gluggi(b,k,t));return h?{p:h[2],til:h[1],l}:{p:l?.p||v.r||null,l,naest:hs.find(h=>h[0]>t)}};
+const minn=()=>eg&&by[eg.at],her=()=>minn()||(sidFra&&sidFra.pid==pid&&by[sidFra.b])||by[(eg?.log||[]).filter(l=>by[l.b]).at(-1)?.b]||null;
+const sidast=()=>(eg?.log||[]).filter(l=>l.k!="w").at(-1)?.k;
+const kind=()=>villKind||(sidast()=="b"?"d":"b");
+function naestu(){
+  const h=her(),k=kind(),t=nu(),buid=new Set((eg?.log||[]).map(l=>l.b));
+  return B.filter(b=>b!==h&&!buid.has(b.id)).map(b=>{const m=metrar(h,b),k2=t+min(m)/60,v=verd(b,k,k2);return{b,m,v,ok:opid(b,k2)&&(k=="b"||b.d.h||b.d.r),s:(v.p||(k=="b"?2000:3500))+110*min(m)+(v.til?0:300)}}).filter(x=>x.ok).sort((a,b)=>a.s-b.s).slice(0,4);
+}
+
+/* ---------- Kort ---------- */
+const kort=$("#kort"),svg=$("#kort>svg"),W=1488,H=1244;let syn={x:700,y:640,w:900},fest=null,ferd=0,skh=0;
+{svg.innerHTML=`<defs><linearGradient id="fd"><stop stop-color="#22263a"/><stop offset="1" stop-color="#22263a" stop-opacity="0"/></linearGradient></defs><rect x="-900" y="-900" width="3300" height="3100" fill="#22263a"/><rect width="${W}" height="${H}" fill="#2b3147"/><path d="${KORT.gard}" fill="#30403f" fill-rule="evenodd"/><path d="${KORT.hus}" fill="#343c55" fill-rule="evenodd"/><path d="${KORT.gata}" fill="#454d68" fill-rule="evenodd"/><path d="${KORT.sjor}" fill="#1a1d2e" stroke="#f8b870" stroke-opacity=".75" stroke-width="1.6" fill-rule="evenodd"/>${[[0,0,0,H],[W,H,180,H],[W,0,90,W],[0,H,-90,W]].map(f=>`<rect x="-3" y="-3" width="73" height="${f[3]+6}" fill="url(#fd)" transform="translate(${f[0]} ${f[1]}) rotate(${f[2]})"/>`).join("")}<path id="golflina" fill="none" stroke="#fffdf7" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-dasharray="1 7" stroke-linecap="round"/>`+GOTUR.map(g=>`<text class="${g[4]?"s":""}" transform="translate(${g[1]} ${g[2]}) rotate(${g[3]})" dy=".35em">${g[0]}</text>`).join("")}
+const pin=B.map(b=>{const e=document.createElement("button");e.className="pinni";e.innerHTML="<i></i><b></b><em></em>";e.onclick=()=>velja(b.id);$("#pinnar").append(e);return{b,e}});
+const cw=()=>kort.clientWidth,ch=()=>kort.clientHeight;
+function takmarka(v){v.w=Math.min(Math.max(v.w,190),1500);const h=v.w*ch()/cw();v.x=Math.min(Math.max(v.x,0),W);v.y=Math.min(Math.max(v.y,0),H+h*.3);return v}
+function teikna(kyrr){
+  const w=cw(),h=ch(),s=w/syn.w;if(!w)return;
+  if(kyrr||!fest||fest.cw!==w||fest.ch!==h||s/fest.s>1.9||s/fest.s<.55||Math.abs(syn.x-fest.x)*fest.s>w*.45||Math.abs(syn.y-fest.y)*fest.s>h*.45){
+    fest={x:syn.x,y:syn.y,s,cw:w,ch:h};svg.style.setProperty("--f",Math.min(20,Math.max(9,12.5/s)).toFixed(1)+"px");svg.setAttribute("viewBox",[syn.x-w/s,syn.y-h/s,2*w/s,2*h/s].map(n=>n.toFixed(2)).join(" "));svg.style.transform="none"}
+  else{const r=s/fest.s,dx=w/2+(fest.x-syn.x)*s-(w)*r+w/2,dy=h/2+(fest.y-syn.y)*s-h*r+h/2;svg.style.transform=`translate(${dx}px,${dy}px) scale(${r})`}
+  const P=pin.map(p=>({...p,x:(p.b.x-syn.x)*s+w/2,y:(p.b.y-syn.y)*s+h/2}));
+  // Punktar sem lenda ofan á öðrum ýtast örlítið í sundur
+  for(let i=0;i<8;i++)for(let a=0;a<P.length;a++)for(let c=a+1;c<P.length;c++){const dx=P[c].x-P[a].x,dy=P[c].y-P[a].y,d=Math.hypot(dx,dy)||.1;if(d<30){const f=(30-d)/2/d;P[a].x-=dx*f;P[a].y-=dy*f;P[c].x+=dx*f;P[c].y+=dy*f}}
+  const kassar=[...P.map(p=>[p.x-13,p.y-13,p.x+13,p.y+13]),[w-62,0,w,164],[0,0,140,26]];
+  const vaegi=p=>p.b.id==valinn?0:holan(p.b.id)?.5:p.b.id==eg?.at?1:p.b.f?2:3;
+  [...P].sort((a,b)=>vaegi(a)-vaegi(b)).forEach(p=>{
+    p.e.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`;
+    const br=p.br||(p.br=Math.max(p.b.n.length*8,66)),eigin=kassar[P.indexOf(p)];
+    const passar=k=>k[0]>2&&k[2]<w-2&&!kassar.some(q=>q!==eigin&&q[0]<k[2]&&q[2]>k[0]&&q[1]<k[3]&&q[3]>k[1]);
+    const ha=[p.x+14,p.y-17,p.x+14+br,p.y+17],vi=[p.x-14-br,p.y-17,p.x-14,p.y+17],r=passar(ha)?ha:passar(vi)?vi:p.b.id==valinn?(ha[2]<w?ha:vi):null;
+    p.e.classList.toggle("faela",!r);p.e.classList.toggle("v",r===vi);if(r)kassar.push(r)});
+  if(!kyrr){clearTimeout(skh);skh=setTimeout(()=>teikna(true),160)}
+}
+/* Mjúkt flug, sama og á Ormstungukortinu (van Wijk og Nuij) */
+function ferill(a,b){const rho=1.4,r2=rho*rho,dx=b.x-a.x,dy=b.y-a.y,d1=Math.hypot(dx,dy);
+  if(d1<1e-3){const S=Math.log(b.w/a.w)/rho;return{S,f:t=>({x:a.x,y:a.y,w:a.w*Math.exp(rho*t*S)})}}
+  const b0=(b.w*b.w-a.w*a.w+r2*r2*d1*d1)/(2*a.w*r2*d1),b1=(b.w*b.w-a.w*a.w-r2*r2*d1*d1)/(2*b.w*r2*d1),r0=Math.log(Math.sqrt(b0*b0+1)-b0),r1=Math.log(Math.sqrt(b1*b1+1)-b1),S=(r1-r0)/rho,c0=Math.cosh(r0);
+  return{S,f:t=>{const s=t*S,u=a.w/(r2*d1)*(c0*Math.tanh(rho*s+r0)-Math.sinh(r0));return{x:a.x+u*dx,y:a.y+u*dy,w:a.w*c0/Math.cosh(rho*s+r0)}}}}
+function fljuga(til){til=takmarka({...til});const nr=++ferd,{S,f}=ferill(syn,til);if(kyrrt||Math.abs(S)<.001){syn=til;return teikna(true)}
+  const l=Math.min(Math.max(Math.abs(S)*700,480),1500),t0=performance.now();const skref=n=>{if(nr!==ferd)return;const t=Math.max(0,Math.min((n-t0)/l,1)),m=t<.5?4*t*t*t:1-(2-2*t)**3/2;syn=t<1?f(m):til;teikna(t==1);t<1&&requestAnimationFrame(skref)};requestAnimationFrame(skref)}
+const synilegt=()=>Math.max(160,ch()-($("#spjald").offsetHeight||0)-12);// hæð kortsins ofan við spjaldið
+function ramma(listi){const xs=listi.map(b=>b.x),ys=listi.map(b=>b.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),vh=synilegt(),s=Math.min((cw()-90)/(x1-x0+1),(vh-80)/(y1-y0+1),2.4),w=cw()/s;return{x:(x0+x1)/2,y:(y0+y1)/2+(ch()-vh)/2/s,w}}
+const aStad=b=>{const w=Math.min(syn.w,300);return{x:b.x,y:b.y+(ch()-synilegt())/2*w/cw(),w}};
+{const f=new Map();let sd=0,hreyft=0;const mid=()=>{const a=[...f.values()];return{x:a.reduce((s,p)=>s+p.x,0)/a.length,y:a.reduce((s,p)=>s+p.y,0)/a.length,d:a.length>1?Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y):0}};
+let g=null,slod=[];const adka=(px,py,k)=>{const s=cw()/syn.w,w0=syn.w,w1=Math.min(Math.max(w0/k,190),1500),r=w1/w0,X=syn.x+(px-cw()/2)/s,Y=syn.y+(py-ch()/2)/s;syn=takmarka({x:X+(syn.x-X)*r,y:Y+(syn.y-Y)*r,w:w1})};
+kort.addEventListener("pointerdown",e=>{const r=kort.getBoundingClientRect();f.set(e.pointerId,{x:e.clientX-r.left,y:e.clientY-r.top});g=mid();ferd++;hreyft=0;slod=[];if(!e.target.closest(".pinni"))kort.setPointerCapture(e.pointerId)});
+kort.addEventListener("pointermove",e=>{if(!f.has(e.pointerId))return;const r=kort.getBoundingClientRect();f.set(e.pointerId,{x:e.clientX-r.left,y:e.clientY-r.top});const n=mid(),s=cw()/syn.w;hreyft+=Math.abs(n.x-g.x)+Math.abs(n.y-g.y);if(hreyft<5&&!n.d)return void(g=n);syn.x-=(n.x-g.x)/s;syn.y-=(n.y-g.y)/s;if(n.d&&g.d)adka(n.x,n.y,n.d/g.d);takmarka(syn);g=n;slod.push({x:n.x,y:n.y,t:e.timeStamp,n:f.size});if(slod.length>8)slod.shift();teikna()});
+// Kortið rennur áfram þegar fingri er sleppt á ferð og hægir mjúklega á sér
+function kasta(nu){const l=slod.filter(p=>nu-p.t<90&&p.n==1),a=l[0],b=l.at(-1);slod=[];if(kyrrt||l.length<2||b.t-a.t<8)return;let vx=(b.x-a.x)/(b.t-a.t),vy=(b.y-a.y)/(b.t-a.t);const v=Math.hypot(vx,vy);if(v<.15)return;const h=Math.min(1,2.2/v);vx*=h;vy*=h;const nr=++ferd;let t0=performance.now();
+  const skref=n=>{if(nr!==ferd)return;const dt=Math.max(0,Math.min(n-t0,40)),s=cw()/syn.w;t0=n;syn.x-=vx*dt/s;syn.y-=vy*dt/s;takmarka(syn);const d=Math.exp(-dt/260);vx*=d;vy*=d;const afram=Math.hypot(vx,vy)>.02;teikna(!afram);if(afram)requestAnimationFrame(skref)};requestAnimationFrame(skref)}
+for(const t of["pointerup","pointercancel","pointerleave"])kort.addEventListener(t,e=>{if(!f.delete(e.pointerId))return;g=f.size?mid():null;if(!f.size&&t=="pointerup"&&hreyft>8)kasta(e.timeStamp)});
+kort.addEventListener("click",e=>{if(hreyft>8)e.stopPropagation()},true);
+kort.addEventListener("wheel",e=>{e.preventDefault();ferd++;const r=kort.getBoundingClientRect();adka(e.clientX-r.left,e.clientY-r.top,Math.exp(-e.deltaY*.002));teikna()},{passive:false});
+kort.addEventListener("keydown",e=>{if(e.target!==kort)return;const q=syn.w*.15,m={ArrowLeft:[-q,0],ArrowRight:[q,0],ArrowUp:[0,-q],ArrowDown:[0,q]}[e.key];if(m){syn.x+=m[0];syn.y+=m[1]}else if(e.key=="+"||e.key=="=")syn.w/=1.3;else if(e.key=="-")syn.w*=1.3;else return;e.preventDefault();takmarka(syn);teikna(true)});
+$("#inn").onclick=()=>fljuga({...syn,w:syn.w/1.6});$("#ut").onclick=()=>fljuga({...syn,w:syn.w*1.6});$("#allt").onclick=()=>fljuga(ramma(B))}
+
+const efni=$("#efni");
+
+/* ---------- Efni ---------- */
+const klasi=b=>(b.d.h||b.d.r)?"bd":"b";
+function verdRod(b,k,t){const v=verd(b,k,t);return v.p?`<span class="verd ${k} num">${kr(v.p)}<small>${v.til?"til "+kl(v.til):"fullt verð"}</small></span>`:`<span class="verd o">${v.naest?`${kr(v.naest[2])}<small>frá ${kl(v.naest[0])}</small>`:"verð ekki skráð"}</span>`}
+/* Happy hour í stuttu máli: „Happy hour 16–19“, eða „bjór 12–20, drykkir 17–20“ ef tíminn er ekki sá sami */
+const ks=h=>h%1?kl(h):String(h>24?h-24:h),bil=l=>l.map(h=>`${ks(h[0])}–${ks(h[1])}`).join(" og "),hhl=(b,k)=>b[k].h||[],iHH=(l,t)=>l.some(h=>t>=h[0]&&t<h[1]);
+function hhTexti(b){const x=bil(hhl(b,"b")),y=bil(hhl(b,"d"));return b.hh?bil(b.hh):x==y?x:[x&&"bjór "+x,y&&"drykkir "+y].filter(Boolean).join(", ")}
+const hhLina=(b,t)=>`<small class="hh-l ${iHH([...hhl(b,"b"),...hhl(b,"d"),...(b.hh||[])],t)?"nu":""}">Happy hour ${hhTexti(b)}</small>`;
+function synaHH(){
+  const t=nu(),HO={b:"bjór",d:"drykkir"},pr=h=>Math.max(0,Math.min(100,(h-11)/14*100)),l=B.map(b=>{const allt=[...hhl(b,"b"),...hhl(b,"d"),...(b.hh||[])],nuna=allt.filter(h=>t>=h[0]&&t<h[1]),naest=allt.filter(h=>h[0]>t).map(h=>h[0]);return{b,e:nuna.length?Math.max(...nuna.map(h=>h[1])):0,n:naest.length?Math.min(...naest):99}});
+  const rod=({b,e})=>{const v=k=>{const n=hhl(b,k).length,q=verd(b,k,t),x=q.til?q.p:q.naest?.[2]??hhl(b,k).at(-1)?.[2];return n?`<span class="${k} ${e&&!q.til?"bid":""}">${kr(x)}</span>`:""},rond=(l,k)=>l.map(h=>`<u class="${k}" style="left:${pr(h[0])}%;width:${pr(h[1])-pr(h[0])}%"></u>`).join("");
+    return`<li><button class="stadur hhr" data-b="${b.id}"><span><strong>${b.n}</strong><small class="hh-l ${e?"nu":""}">${(x=>x[0].toUpperCase()+x.slice(1))(/^\d/.test(hhTexti(b))?(b.hh?"kl. ":"bjór og drykkir ")+hhTexti(b):hhTexti(b))}</small></span><span class="hhv num">${v("b")}${v("d")}${b.hh?'<small>verð óskráð</small>':""}</span><i class="hht" aria-hidden="true">${rond(b.hh||hhl(b,"b"),"b")}${rond(hhl(b,"d"),"d")}<s style="left:${pr(t)}%"></s></i></button></li>`};
+  const hopur=(n,x)=>x.length?`<h3 class="hhh">${n}</h3><ul class="listi">${x.map(rod).join("")}</ul>`:"";
+  const nuna=l.filter(x=>x.e).sort((a,b)=>a.e-b.e),sidar=l.filter(x=>!x.e&&x.n<99).sort((a,b)=>a.n-b.n),buid=l.filter(x=>!x.e&&x.n==99);
+  return`<h2>Happy hour</h2><p class="undir">${nuna.length?`${nuna.length} ${nuna.length%10==1&&nuna.length!=11?"staður er":"staðir eru"} með happy hour kl. ${kl(t)}.`:`Enginn staður er með happy hour kl. ${kl(t)}.`}</p><p class="undir"><span class="hhs b">Bjór</span><span class="hhs d">Drykkir</span></p>${klukkulina()}${hopur("Í gangi, endar fyrst efst",nuna)}${hopur("Byrjar síðar",sidar)}${hopur("Búið í dag",buid)}<p class="undir" style="margin-top:12px">Tímarnir eru af vefjum staðanna, Icebreaker og Grapevine. Þeir geta breyst um áramótin.</p>`}
+function stadurRod(b,k,t,m,aukalega,opn){const l=m==null?b.a:leid(m);return`<button class="stadur" data-b="${b.id}"><span><strong>${b.n}</strong><small>${merki(b)}</small>${hhLina(b,t)}<small>${l}${aukalega||""}</small></span>${verdRod(b,k,t)}</button>`}
+const ORIN='<svg class="t" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+const vatnsthorf=()=>{const l=eg?.log||[];let n=0;for(let i=l.length-1;i>=0&&l[i].k!="w";i--)if(afengt(l[i]))n++;return n};
+const klukkulina=()=>`<div class="lina"><span>${erLive()?`Verð og opnun núna, kl. ${kl(nu())}`:`Verð og opnun kl. <b class="num" id="klv">${kl(profun)}</b>`}</span>${erLive()?"":`<button data-kl>${synaKl?"Loka":"Breyta tíma"}</button>`}</div>${synaKl&&!erLive()?`<input type="range" id="kls" aria-label="Skoða annan tíma" min="12" max="26" step="0.25" value="${profun}"><p class="undir" style="margin-bottom:8px">Á röltdaginn fylgir þetta klukkunni sjálfkrafa.</p>`:""}`;
+const syn_=()=>stadasyn||(nu()<14.5?"f":"till");
+function synaBarir(){
+  const v=syn_(),flip=`<div class="rod fest fjorir">${[["till","Tillögur"],["f","Fótbolti"],["hh","Happy hour"],["allir","Allir"]].map(([i,n])=>`<button data-syn="${i}" aria-pressed="${v==i}">${n}</button>`).join("")}</div>`,h=her(),t=nu();
+  if(v=="f")return flip+`<h2>${t<14.5?"Hvar er leikurinn?":"Hvar er boltinn?"}</h2><p class="undir">${t<14.5?"Brighton – Manchester United kl. 12:30. Allir þessir opna í síðasta lagi 12:00.":"Stúkan og English Pub sýna ensku úrvalsdeildina. Spyrjið um leikinn á hinum stöðunum."}</p><details><summary>Fjórir leikir kl. 15:00</summary><ul class="leiklisti" style="margin:0 0 10px">${leiklisti()}</ul></details><ul class="listi">${BOLTI.map(b=>`<li>${stadurRod(b,"b",12.5,metrar(h,b),`<br>${b.f}`)}</li>`).join("")}</ul>`;
+  if(v=="hh")return flip+synaHH();
+  if(v=="till"){const k=kind(),x=naestu(),n=vatnsthorf();
+    return flip+`<h2>${h?"Hvert næst?":"Hvert viltu fara?"}</h2><p class="undir">${h?`Miðað við ${h.n}.`:"Merktu hvar þú ert til að sjá fjarlægðir."}${sidast()?` Síðast var það ${sidast()=="b"?"bjór":"drykkur"}, svo ${k!=sidast()?"nú er víxlað":"þú heldur þig við sama"}.`:""}</p>
+    <div class="val"><button class="b" data-k="b" aria-pressed="${k=="b"}">${IK.b}Bjór</button><button class="d" data-k="d" aria-pressed="${k=="d"}">${IK.d}Drykkur</button></div>
+    ${n>1?`<p class="takk">${n} drykkir frá síðasta vatnsglasi. Taktu eitt áður en þið færið ykkur.</p>`:""}
+    ${x.length?`<ul class="listi">${x.map((q,i)=>`<li class="${i?"":"fyrst"}">${stadurRod(q.b,k,t+min(q.m)/60,q.m)}</li>`).join("")}</ul>`:`<p class="undir">Ekkert nýtt er opið á þessum tíma.</p>`}${klukkulina()}`}
+  const k=rada=="d"?"d":"b",g=b=>verd(b,k,t),l=B.filter(b=>!opidEing||opid(b,t)).map(b=>({b,m:metrar(h,b)}));
+  l.sort((p,q)=>rada=="naer"?(h?p.m-q.m:p.b.n.localeCompare(q.b.n,"is")):(opid(q.b,t)-opid(p.b,t))||((g(p.b).p||9e3+(g(p.b).naest?.[2]||9e3))-(g(q.b).p||9e3+(g(q.b).naest?.[2]||9e3))));
+  return flip+`<div class="rod">${[["naer",h?"Næst mér":"A–Ö"],["b","Ódýr bjór"],["d","Ódýr drykkur"]].map(([i,n])=>`<button data-r="${i}" aria-pressed="${rada==i}">${n}</button>`).join("")}</div>${klukkulina()}<div class="lina"><span>${l.length} staðir</span><button data-opid aria-pressed="${opidEing}">${opidEing?"Sýna alla":"Sýna bara opna"}</button></div>
+  <ul class="listi">${l.map(({b,m})=>`<li>${stadurRod(b,k,t,b===h&&!minn()?null:m)}</li>`).join("")}</ul><p class="undir" style="margin-top:12px">Verð og happy hour eru af Icebreaker, Grapevine og vefjum staðanna. Þau geta breyst, og áramótin geta haft áhrif á opnun. Fjarlægðir eru áætlaðar gönguleiðir.</p>`}
+function synaSpjald(){
+  const e=$("#spjald"),t=nu();let h;
+  if(valinn){const b=by[valinn],m=metrar(her(),b),v=k=>{const q=verd(b,k,t);return`<span class="${k} ${q.p?"":"o"}">${IK[k]}${q.p?kr(q.p):q.naest?`${kr(q.naest[2])} frá ${kl(q.naest[0])}`:"ekki skráð"}</span>`},ek=eg?.at==b.id;
+    h=`<div class="efst"><div><strong>${b.n}</strong><small>${merki(b)}</small>${hhLina(b,t)}<small>${b.a}${m?` · ${leid(m)}`:""}</small></div><button class="loka" data-loka aria-label="Loka"><svg class="t" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="v num">${v("b")}${v("d")}</div><div class="tveir"><button class="btn ${ek?"alt":""}" data-inn="${b.id}">${ek?"Fara héðan":"Ég er hér"}</button><button class="btn alt" data-nanar="${b.id}">Nánar</button></div>`}
+  else{const q=naestu()[0],k=kind();h=q?`<button class="till" data-b="${q.b.id}"><span><small>${her()?"Tillaga að næsta stað":"Tillaga"}</small><strong>${q.b.n}</strong><small>${q.m?leid(q.m):q.b.a}</small></span>${verdRod(q.b,k,t+min(q.m)/60)}</button>`:`<small>Ýttu á stað á kortinu til að sjá verð og opnun.</small>`}
+  if(e.dataset.h!==h){e.innerHTML=h;e.dataset.h=h}
+  if(e.dataset.v!==(valinn||"")){e.dataset.v=valinn||"";e.classList.remove("nytt");void e.offsetWidth;e.classList.add("nytt")}}
+function synaBar(b){
+  const t=nu(),h=her(),v=k=>{const q=verd(b,k,t),x=b[k],til=(x.h||[]).map(z=>`${kr(leidr(b,k,"h"+z[0])?.p||z[2])} ${kl(z[0])}–${kl(z[1])}`).join(", ");return`<div class="${k}"><small>${HEITI[k]}</small><b class="num ${q.p?"":"o"}">${q.p?kr(q.p):"Ekki skráð núna"}</b><small>${til?"Happy hour: "+til:"Ekkert happy hour skráð"}${x.r?`. Annars ${kr(leidr(b,k,"r")?.p||x.r)}`:""}${x.m?`. ${x.m}`:""}</small></div>`};
+  const hj=Object.values(folk).filter(p=>p.at==b.id),e=eg?.at==b.id;
+  return`<button class="til" data-til><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Til baka</button><h2>${b.n}</h2><p class="undir">${b.a} ${!e&&(!h||b===h)?"":"· "}${e?"þú ert hér":!h||b===h?"":`${leid(metrar(h,b))} frá ${h.n}`}</p>
+  <p style="margin-top:6px">${merki(b)}</p><p>${hhLina(b,t)}</p><div class="adg"><button class="btn ${e?"alt":""}" data-inn="${b.id}">${e?"Fara héðan":"Ég er hér"}</button>${fund()?.b==b.id?`<button class="btn alt" data-affund>Aflýsa hittingi</button>`:`<button class="btn alt" data-hitt="${b.id}">Hittumst hér</button>`}<button class="btn alt" data-kort="${b.id}">Sýna á korti</button></div>
+  <div class="verdin num">${v("b")}${v("d")}</div>${b.f?`<p style="margin-top:8px"><b>Fótbolti:</b> ${b.f}.</p>`:""}<p style="margin-top:8px">${b.t}</p>
+  ${hj.length?`<p style="margin-top:12px"><b>Hér núna:</b> ${hj.map(p=>esc(p.name)).join(", ")}</p>`:""}<p class="undir" style="margin-top:12px">Verð af netinu síðast staðfest: ${b.c}</p>${["b","d"].map(k=>[k,verd(b,k,t).l]).filter(x=>x[1]).map(([k,l])=>`<p class="undir">${k=="b"?"Bjórverðið":"Drykkjarverðið"} lagaði ${esc(folk[l.pid]?.name||"einhver í hópnum")} kl. ${klT(l.t)}.</p>`).join("")}<div class="adg"><button class="btn alt" data-verd="${b.id}">Laga verð</button></div>`}
+const talning=l=>({b:l.filter(x=>x.k=="b").length,d:l.filter(x=>x.k=="d").length,w:l.filter(x=>x.k=="w").length});
+const tolur=c=>`<span class="tolur num">${["b","d","w"].map(k=>`<span class="${k}" aria-label="${HEITI[k]}: ${c[k]}">${IK[k]}${c[k]}</span>`).join("")}</span>`;
+function synaHop(){
+  const l=Object.entries(folk).sort((a,b)=>(b[1].upd||0)-(a[1].upd||0)),allt=talning(l.flatMap(p=>p[1].log)),m=(eg?.log||[]),kostn=m.reduce((s,x)=>s+(x.p||0),0),oth=m.some(x=>!x.p&&x.k!="w");
+  const st={bid:"Tengist…",live:bida.length?"Bíð eftir sambandi til að vista síðustu skráningar.":"Uppfærist í beinni hjá öllum.",les:"Þú sérð hópinn en getur ekki skráð. Fáðu réttan hlekk hjá þeim sem bauð þér.",ein:"Ekkert samband við hópinn. Skráningar geymast í símanum og fara inn þegar samband næst."}[tenging];
+  const flip=`<div class="rod fest">${[["hop","Hópurinn"],["eg","Ég"]].map(([i,n])=>`<button data-hs="${i}" aria-pressed="${hopsyn==i}">${n}</button>`).join("")}</div>`;
+  if(hopsyn=="hop")return flip+`<h2>Hópurinn núna</h2><p class="undir">${st}</p><div class="sam">${tolur(allt)}</div><ul class="listi">${l.map(([id,p])=>{const s=p.log.at(-1),o=p.olvun;return`<li class="folk">${andlit(id)}<strong>${esc(p.name)}${id==pid?" (þú)":""}</strong>${tolur(talning(p.log))}<small>${p.heim?`Heima síðan ${klT(p.heim)}`:by[p.at]?by[p.at].n:"Á ferðinni"}${s?` · ${s.s?esc(s.s):HEITI[s.k].toLowerCase()} kl. ${klT(s.t)}`:""}</small><div class="stiga">${o?`<b>${o.n?`Stig ${o.n}: `:""}${STIG[o.n]}</b> kl. ${klT(o.t)}${o.n>=31&&id!=pid?" · kíkið á viðkomandi":""}`:"Stig ölvunar ekki merkt"}<i class="maelir"><u class="${o?.n>=31?"hatt":""}" style="width:${o?o.n/37*100:0}%"></u></i></div></li>`}).join("")}</ul>`;
+  return flip+`${eg?`<h2>Stig ölvunar</h2><p class="undir">${eg.olvun?`${eg.olvun.n?`Stig ${eg.olvun.n}: `:""}${STIG[eg.olvun.n]}, merkt kl. ${klT(eg.olvun.t)}.`:"Ekkert merkt enn."} Appið spyr eftir hverja tvo drykki.</p><div class="adg"><button class="btn alt" data-olv>Stilla stig</button></div><h2 style="margin-top:22px">Mínar skráningar</h2><p class="undir">${m.length?`Áætlað samtals ${oth?"að minnsta kosti ":""}${kr(kostn)}`:"Ekkert skráð enn."}</p>${["b","d","w"].map(k=>{const n=m.filter(x=>x.k==k).length;return`<div class="fjoldi"><span class="${k}">${IK[k]}${HEITI[k]}</span><button data-minus="${k}" aria-label="Fækka: ${HEITI[k]}" ${n?"":"disabled"}><svg class="t" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><b class="num">${n}</b><button data-plus="${k}" aria-label="Fjölga: ${HEITI[k]}"><svg class="t" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>`}).join("")}<ul class="listi" style="margin-top:10px">${m.map(x=>`<li class="skra"><span>${x.s?esc(x.s):HEITI[x.k]} · ${by[x.b]?.n||"á ferðinni"} · ${klT(x.t)}</span><span class="tv">${x.k=="w"?"":`<button data-tegund="${x.i}" data-tk="${x.k}">Breyta</button>`}<button data-eyda="${x.i}">Eyða</button></span></li>`).reverse().join("")}</ul><div class="adg"><button class="btn alt" data-nafn>Skipta um manneskju</button></div><h2 style="margin-top:22px">Skilaboð</h2><p class="undir">Óvænt skilaboð koma á skjáinn öðru hverju 2. janúar, hver þeirra einu sinni.${lesa("skilaAf",false)?" Slökkt er á þeim í þínum síma.":""}</p><div class="adg"><button class="btn alt" data-skilaprufa>Prófa</button><button class="btn alt" data-skilaaf>${lesa("skilaAf",false)?"Kveikja":"Slökkva"}</button>${eigandi?`<button class="btn" data-skilany>Bæta við skilaboðum</button>`:""}</div><h2 style="margin-top:22px">Heimferð</h2><p class="undir">${eg.heim?`Hópurinn sér að þú ert heima síðan ${klT(eg.heim)}.`:"Láttu hina vita þegar þú ert kominn heim."} Hreyfill er í síma <a href="tel:+3545885522">588 5522</a>.</p><div class="adg"><button class="btn ${eg.heim?"alt":""}" data-heim>${eg.heim?"Ég er ekki heima":"Ég er heima"}</button></div>`:`<p class="undir">Veldu þig af listanum fyrst.</p><div class="adg"><button class="btn" data-nafn>Veldu þig</button></div>`}`}
+const UT="cubic-bezier(.23,1,.32,1)",MILLI="cubic-bezier(.77,0,.175,1)",RODIN=["kort","barir","golf","hopur"];
+// Valda pillan rennur frá fyrra vali að því nýja, eins og gula röndin á Ormstungusíðunni
+const renna=(a,fra)=>{if(kyrrt||!a||!fra)return;const til=a.getBoundingClientRect();if(!til.width||Math.abs(fra.left-til.left)<2)return;a.animate([{transform:`translateX(${fra.left-til.left}px) scaleX(${fra.width/til.width})`},{transform:"none"}],{duration:260,easing:MILLI,pseudoElement:"::before"})};
+const valhopar=()=>new Map([...efni.querySelectorAll(".rod,.val")].map(h=>[Object.keys(h.firstElementChild.dataset)[0],h.querySelector("[aria-pressed=true]")]));
+// Skiptir um innihald án þess að það hoppi: línur færast á nýjan stað, nýjar dofna inn og hnappurinn sem ýtt var á sprettur upp
+let yttA=-1;
+function skiptaEfni(html,nyr){const y=efni.scrollTop,vh=kyrrt?null:new Map([...valhopar()].map(([k,a])=>[k,a?.getBoundingClientRect()])),fyrr=new Map(),takkar=efni.querySelectorAll("button").length;
+  if(!kyrrt&&!nyr)for(const e of efni.querySelectorAll(".stadur[data-b]"))fyrr.set(e.dataset.b,e.getBoundingClientRect().top);
+  efni.innerHTML=html;efni.scrollTop=y;if(kyrrt)return;
+  for(const[k,a]of valhopar())renna(a,vh.get(k));
+  if(nyr)return;const nedst=innerHeight;
+  if(fyrr.size)for(const e of efni.querySelectorAll(".stadur[data-b]")){const t=e.getBoundingClientRect().top,f=fyrr.get(e.dataset.b);if(t>nedst||t<-90)continue;
+    if(f==null||Math.abs(f-t)>200)e.animate([{opacity:0,transform:`translateY(${f<t?-14:14}px)`},{opacity:1,transform:"none"}],{duration:300,easing:UT});else if(Math.abs(f-t)>1)e.animate([{transform:`translateY(${f-t}px)`},{transform:"none"}],{duration:380,easing:UT})}
+  const b=efni.querySelectorAll("button");if(yttA>=0&&b.length==takkar)!b[yttA]?.closest(".rod,.val")&&b[yttA]?.animate([{scale:.95},{scale:1}],{duration:200,easing:UT})}
+let sidastaMynd="",sidLykill="";const skroll={};
+function syna(efst){
+  reikna();if($("#hver").open)synaNofn();
+  const opin=!!nanar||flipi!="kort",lykill=nanar?"n:"+nanar:flipi+":"+(flipi=="barir"?syn_():flipi=="hopur"?hopsyn:"");
+  {const f=$("#flipar [aria-current]"),n=$(`#flipar [data-f=${flipi}]`);if(f!==n){const fra=f?.getBoundingClientRect();f?.removeAttribute("aria-current");n.setAttribute("aria-current","page");renna(n,fra)}}
+  $("#sida").hidden=!opin;kort.inert=opin;for(const x of["#takkar","#osm","#spjald"])$(x).inert=opin;
+  if(opin){const html=nanar?synaBar(by[nanar]):flipi=="barir"?synaBarir():flipi=="golf"?synaGolf():synaHop(),nyr=lykill!==sidLykill;
+    if(nyr&&sidLykill)skroll[sidLykill]=efni.scrollTop;
+    if(html!==sidastaMynd&&(nyr||efst||document.activeElement?.id!="kls")){skiptaEfni(html,nyr);sidastaMynd=html}
+    if(nyr)efni.scrollTop=efst||nanar?0:skroll[lykill]||0;else if(efst)efni.scrollTop=0;
+    if(nyr&&sidLykill&&!kyrrt){const g=sidLykill.split(":")[0],n=lykill.split(":")[0],inn=n=="n"?1:g=="n"?-1:Math.sign(RODIN.indexOf(n)-RODIN.indexOf(g));for(const e of efni.children)if(!e.classList.contains("fest"))e.animate([{opacity:0,transform:inn?`translateX(${inn*22}px)`:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:320,easing:UT})}
+    sidLykill=lykill}
+  else{if(sidLykill)skroll[sidLykill]=efni.scrollTop;sidLykill=""}
+  synaSpjald();
+  $("#eg span").textContent=eg?.name||"Veldu þig";{const a=$("#eg").firstElementChild;if(a.dataset.p!=(eg?pid:"")){a.outerHTML=eg?andlit(pid):"<i hidden></i>";$("#eg").firstElementChild.dataset.p=eg?pid:""}}
+  const c=talning(eg?.log||[]);$("#hvar").innerHTML=!eg?"Laugardagur 2. janúar":eg.heim?"Þú ert heima":minn()?`Þú ert á: <b>${minn().n}</b>`:"Enginn staður merktur";
+  const tk=$("#telja");if(!tk.children.length)tk.innerHTML=["b","d","w","s"].map(k=>`<button class="${k}" data-tel="${k}"></button>`).join("");
+  [...tk.children].forEach(x=>{const k=x.dataset.tel,o=eg?.olvun,h=k=="s"?`<b class="num">${o?o.n:"–"}</b><span>${o?STIG[o.n]:"Stig ölvunar"}</span>`:`<b class="num">${IK[k]}<i>${c[k]}</i></b><span>${HEITI[k]}</span>`;x.setAttribute("aria-label",k=="s"?"Stilla stig ölvunar":`Skrá: ${HEITI[k]}, komið ${c[k]}`);
+    if(x.dataset.h===h)return;const fyrr=x.dataset.h,n=k=="s"?o?.n:c[k],g=+x.dataset.n;x.dataset.h=h;x.dataset.n=n??"";x.innerHTML=h;if(fyrr&&!kyrrt)(x.querySelector("i")||x.firstElementChild).animate([{opacity:0,transform:`translateY(${n<g?-12:12}px)`},{opacity:1,transform:"none"}],{duration:300,easing:UT})});
+  $("#golflina").setAttribute("d",minnLeikur()?"M"+minnLeikur().holur.map(i=>by[i].x.toFixed(1)+" "+by[i].y.toFixed(1)).join("L"):"");
+  synaFund();
+  const t=nu();for(const{b,e}of pin){const nr=holan(b.id);e.firstElementChild.textContent=nr||"";e.className=`pinni ${klasi(b)} ${nr?"hola":""} st-${stada(b,t)} ${opid(b,t)?"":"lokad"} ${e.classList.contains("faela")?"faela":""} ${e.classList.contains("v")?"v":""}`;e.setAttribute("aria-pressed",b.id==valinn);
+    const v=verd(b,"b",t),d=verd(b,"d",t);e.children[1].innerHTML=b.n+`<small class="num">${opid(b,t)?(v.p?kr(v.p):d.p?kr(d.p):"opið"):t<b.o[0]?"opnar "+kl(b.o[0]):"lokað"}</small>`;e.setAttribute("aria-label",`${b.n}, ${stadaTexti(b,t)}`);
+    const hj=Object.entries(folk).filter(p=>p[1].at==b.id);e.children[2].innerHTML=hj.slice(0,hj.length>3?2:3).map(p=>andlit(p[0])).join("")+(hj.length>3?`<u style="align-self:center">+${hj.length-2}</u>`:"")}
+  teikna(true)}
+function velja(id){if(flipi=="kort"&&!nanar){valinn=id;syna();fljuga(aStad(by[id]))}else{nanar=id;syna(true)}}
+
+/* ---------- Tegundir. Heitið geymist með skráningunni (s); listunum má breyta án þess að eldri gögn skemmist ---------- */
+const TEG={b:[["Íslenskur",["Gull","Gull Lite","Víking Gylltur","Víking Lager","Víking Lite","Thule","Boli","Kaldi ljós","Kaldi dökkur","Kaldi IPA","Einstök White Ale","Einstök Pale Ale","Einstök Toasted Porter","Bríó","Úlfur IPA","Úlfrún","Helga","Snorri","Garún","Lemmy IPA","Ægir af krana"]],
+["Erlendur",["Guinness","Tuborg Grön","Tuborg Classic","Carlsberg","Heineken","Peroni","Stella Artois","Corona","Budweiser","Kronenbourg Blanc","Kilkenny","Hoegaarden","Leffe","Erdinger","Somersby"]],["Óáfengt",["Óáfengur bjór"]]],
+d:[["Blandað",["Gin og tónik","Vodka og kók","Vodka Cran","Romm og kók","Viskí og kók","Vodka Red Bull","Moscow Mule","Dark ’n’ Stormy","Aperol Spritz","Limoncello Spritz","Paloma"]],["Kokteilar",["Old Fashioned","Negroni","Margarita","Espresso Martini","Whiskey Sour","Mojito","Cosmopolitan","White Russian","Daiquiri","Basil Gimlet","Irish Coffee"]],["Vín og sterkt",["Rauðvín","Hvítvín","Freyðivín","Viskí","Brennivín","Skot"]],["Óáfengt",["Óáfengur kokteill","Gos"]]]};
+const OAF=new Set(["Óáfengur bjór","Óáfengur kokteill","Gos"]),afengt=x=>x.k!="w"&&!OAF.has(x.s);
+let tegK="b",tegBreyta=null,nyrAf=false;
+const fjoldi=k=>eg.log.filter(x=>x.k==k).length;
+function synaTeg(){const x=tegBreyta&&eg.log.find(q=>q.i==tegBreyta),sid=[...new Set(eg.log.filter(q=>q.k==tegK&&q.s).map(q=>q.s).reverse())].slice(0,3);
+  $("#tegh").textContent=x?"Breyta tegund":tegK=="b"?"Hvaða bjór?":"Hvaða drykk?";$("#tegf").hidden=!!x;$("#tegn").textContent=fjoldi(tegK);$('[data-teg="-"]').disabled=!fjoldi(tegK);
+  const flaga=(n,c="")=>`<button class="${c}" data-s="${esc(n)}" ${x&&x.s==n?'aria-pressed="true"':""}>${esc(n)}</button>`;
+  $("#tegl").innerHTML=(x?"":`<div class="flogur ${tegK}" style="margin-top:14px"><button class="ann" data-s="">Bara skrá ${tegK=="b"?"bjór":"drykk"}</button></div>`)+(sid.length?`<h3>Síðast</h3><div class="flogur">${sid.map(n=>flaga(n)).join("")}</div>`:"")+TEG[tegK].map(([h,l])=>`<h3>${h}</h3><div class="flogur">${l.map(n=>flaga(n)).join("")}</div>`).join("")}
+function opnaTeg(k,breyta_){if(!eg)return veljaMig(()=>opnaTeg(k,breyta_));tegK=k;tegBreyta=breyta_||null;nyrAf=false;$("#tegi").value="";synaTeg();$("#teg").showModal();$("#teg").scrollTop=0}
+function veljaTeg(n){n=n.trim().slice(0,24);if(tegBreyta){const i=tegBreyta;$("#teg").close();if(eg.log.some(x=>x.i==i)){breyta({log:{[i]:{s:n||null}}});tost(n?`Breytt í ${n}`:"Tegund tekin af")}return}baeta(tegK,n||null);$("#teg").close()}
+function faekka(k){const x=eg?.log.filter(q=>q.k==k).at(-1);if(x)eyda(x.i)}
+const kannaOlv=()=>{if(nyrAf&&eg&&drukkidSidan()>=2){nyrAf=false;setTimeout(()=>{if(!document.querySelector("dialog[open]"))opnaOlv()},450)}};
+$("#teg").addEventListener("close",kannaOlv);
+$("#teg").addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===$("#teg")||b?.hasAttribute("data-loka"))return $("#teg").close();if(!b)return;if(b.dataset.s!=null)veljaTeg(b.dataset.s);else if(b.dataset.teg=="-"){faekka(tegK);synaTeg()}else if(b.dataset.teg=="+"){baeta(tegK,eg.log.filter(q=>q.k==tegK).at(-1)?.s||null);synaTeg()}});
+$("#tega").onsubmit=e=>{e.preventDefault();const n=$("#tegi").value;if(n.trim())veljaTeg(n)};
+
+/* ---------- Stig ölvunar 0–37. Spurt eftir hverja tvo áfenga drykki; geymt í crew/{id}.olvun ---------- */
+const STIG=["Edrú","Finnur á sér","Hýr","Snottaður","Kendur","Sætkendur","Glaður","Góðglaður","Mátulegur","Ör","Kjafthýr","Blekaður","Þéttur","Þéttkendur","Slattaður","Slompaður","Hívaður","Stútungsfullur","Svinkaður","Ölvaður","Hátt uppi","Hestfær","Drukkinn","Vel drukkinn","Snarfullur","Rokfullur","Perufullur","Pöddufullur","Kóffullur","Svartfullur","Stjörnufullur","Moldfullur","Svínfullur","Mígandi fullur","Drullufullur","Dauðadrukkinn","Útúr","Dauður"];
+const rad=n=>n>=35?"Hættu að drekka og láttu einhvern vera hjá þér. Ef einhver vaknar ekki eða andar illa: leggið á hliðina og hringið í 112.":n>=24?"Nú er vatn næst á dagskrá, og gott að borða eitthvað.":n>=16?"Vatnsglas með næsta drykk.":n>=1?"Mundu að keyra ekki.":"";
+let olvN=0;
+function synaOlv(){$("#olvn").textContent=olvN?`Stig ${olvN} af 37`:"Stig 0";$("#olvo").textContent=STIG[olvN];$("#olvt").textContent=rad(olvN);$("#olvr").value=olvN;$("#olvr").setAttribute("aria-valuetext",`${olvN}, ${STIG[olvN]}`)}
+function opnaOlv(){if(!eg)return veljaMig(opnaOlv);if($("#olv").open)return;olvN=eg.olvun?.n??0;$("#olva").innerHTML=andlit(pid);synaOlv();$("#olv").showModal()}
+const drukkidSidan=()=>eg.log.filter(x=>afengt(x)&&x.t>(eg.olvun?.t||0)).length;
+$("#olvr").oninput=e=>{olvN=+e.target.value;synaOlv()};$("#olvm").onclick=()=>{olvN=Math.max(0,olvN-1);synaOlv()};$("#olvp").onclick=()=>{olvN=Math.min(37,olvN+1);synaOlv()};
+$("#olvv").onclick=()=>{const n=olvN;$("#olv").close();breyta({olvun:{[nyttId()]:{n,t:Date.now()}}});tost(n?`Stig ${n}: ${STIG[n]}`:"Edrú skráð")};
+
+/* ---------- Tilkynning kl. 14:45 á röltdaginn. Birtist einu sinni í hverjum síma, líka ef appið er opnað síðar, til 15:45 ---------- */
+$("#leikl").innerHTML=leiklisti();
+function kannaLeiki(){const t=raun();if(t<14.75||t>=15.75||lesa("leikir15",false)||document.querySelector("dialog[open]"))return;geyma("leikir15",true);leikstadir();$("#leikir").showModal();$("#leikir").scrollTop=0}
+setInterval(kannaLeiki,5000);
+const leikstadir=()=>{const h=her(),rod=b=>{const m=metrar(h,b);return`<li><button data-lb="${b.id}"><span><strong>${b.n}</strong><small>${m?leid(m):m===0&&minn()?"þú ert hér":b.a}</small></span>${merki(b)}</button></li>`},l=(f,t)=>`<h3>${t}</h3><ul class="leikstadir">${BOLTI.filter(b=>!!b.pl==f).sort((a,b)=>opid(b,nu())-opid(a,nu())||(h?metrar(h,a)-metrar(h,b):0)).map(rod).join("")}</ul>`;
+  $("#leiks").innerHTML=l(true,"Sýna ensku úrvalsdeildina")+l(false,"Sýna íþróttir, spyrjið um leikinn")};
+$("#leiks").onclick=e=>{const b=e.target.closest("[data-lb]");if(b){$("#leikir").close();nanar=b.dataset.lb;syna(true)}};
+
+/* ---------- Óvænt skilaboð. Allir símar fá sömu skilaboð á sama tíma ----------
+   [texti, andlit, sá sem á að fá áfengi ("ég" = allir)] */
+const SKILA=[
+["Krissi ekki vera með dólg! Á næsta stað kaupir þú drykk að eigin vali fyrir Emil.",["krissi","emil"],"emil"],
+["Kominn tími á sígó Metú!",["metub"]],
+["Verið góðir við Krissa greyið. Einhver úr hópnum kaupir drykk fyrir Krissa litla.",["krissi"],"krissi"],
+["Siggi er graður. Kaupið handa honum drykk!",["siggi"],"siggi"],
+["Vodka Cran tími!",[],"ég"],
+["Metú hættu þessu væli og fáðu þér romm í kók!",["metub"],"metub"],
+["Krissi splæsir næsta round!",["krissi"],"ég"]];
+let nySkila=lesa("skilabod",{});
+// Hver skilaboð eiga einn tíma og birtast einu sinni í hverjum síma. Tímum innbyggðu skilaboðanna er dreift af föstu fræi yfir daginn.
+const FAST=(()=>{let f=20270102;const h=()=>{f=f+0x6D2B79F5|0;let t=Math.imul(f^f>>>15,1|f);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},r=SKILA.map((_,i)=>i),b=10.8/SKILA.length;
+  for(let i=r.length-1;i>0;i--){const j=Math.floor(h()*(i+1));[r[i],r[j]]=[r[j],r[i]]}
+  return r.map((m,i)=>{let t=12.8+b*i+h()*(b-.35);if(t>14.55&&t<15.05)t=15.05+h()*.2;return{id:"i"+m,t,m:SKILA[m]}})})();
+const oll=()=>[...FAST,...Object.entries(nySkila).filter(([,x])=>x&&!x.falinn&&typeof x.texti=="string"&&+x.t>0).map(([id,x])=>({id,t:+x.t,m:[x.texti.slice(0,160),(Array.isArray(x.hverjir)?x.hverjir:[]).filter(i=>typeof i=="string")]}))].sort((a,b)=>a.t-b.t);
+let prufa=0;
+// Skilaboðum um drykk er sleppt ef viðkomandi er farinn heim, falinn eða orðinn of drukkinn
+const maSenda=m=>{if(m[1].some(i=>!folk[i]||folk[i].heim))return false;const p=m[2]=="ég"?eg:m[2]&&folk[m[2]];return!m[2]||!p||(p.olvun?.n||0)<24};
+function synaSkila(m){$("#skilat").textContent=m[0];$("#skilaf").innerHTML=m[1].map(andlit).join("");$("#skilaf").hidden=!m[1].length;$("#skila").showModal()}
+// Sá sem opnar appið seint fær það sem hann missti af síðasta klukkutímann, með tíu mínútna bili
+function kannaSkila(){const t=raun();if(t<12||t>29||!eg||eg.heim||lesa("skilaAf",false)||document.querySelector("dialog[open]")||t>14.6&&t<14.85||t-lesa("skilaSid",0)<1/6)return;
+  const sed=lesa("skilaSed",[]),x=oll().find(a=>a.t<=t&&t-a.t<1&&!sed.includes(a.id)&&maSenda(a.m));if(!x)return;geyma("skilaSed",[...sed,x.id]);geyma("skilaSid",t);synaSkila(x.m)}
+setInterval(kannaSkila,5000);
+/* Eigandinn bætir við skilaboðum: skilabod/{id} {texti, hverjir, t, n}. Tíminn er valinn af handahófi, ekki of nálægt öðrum. */
+function skilaTimi(){const nuna=raun(),fra=nuna>12.75?nuna+.15:12.75,til=nuna>12.75?nuna+1.25:24;let besti=fra,bil=-1;const adrir=oll().map(x=>x.t).concat(14.75);for(let i=0;i<30;i++){const t=fra+Math.random()*(til-fra),d=Math.min(...adrir.map(a=>Math.abs(a-t)));if(d>=.25)return t;if(d>bil){bil=d;besti=t}}return besti}
+let skilaV=new Set();
+function synaSkilaStj(){$("#skilav").innerHTML=Object.entries(folk).map(([id,p])=>`<button type="button" data-sv="${esc(id)}" aria-pressed="${skilaV.has(id)}">${andlit(id)}<span>${esc(p.name)}</span></button>`).join("");
+  const l=Object.entries(nySkila).filter(([,x])=>x&&!x.falinn).sort((a,b)=>(b[1].n||0)-(a[1].n||0));$("#skilal").innerHTML=l.length?`<h3>Þín skilaboð</h3><ul class="listi">${l.map(([id,x])=>`<li class="skra"><span>${esc(x.texti)}</span><button type="button" data-sx="${esc(id)}">Eyða</button></li>`).join("")}</ul>`:""}
+$("#skilab").onclick=e=>{const b=e.target.closest("button"),d=b?.dataset;if(e.target===$("#skilab")||d&&"loka"in d)return $("#skilab").close();if(!d)return;if(d.sv){skilaV.has(d.sv)?skilaV.delete(d.sv):skilaV.add(d.sv);synaSkilaStj()}
+  else if(d.sx){const x={...nySkila[d.sx],falinn:true};db?.doc("skilabod/"+d.sx).set(x).then(()=>{nySkila={...nySkila,[d.sx]:x};geyma("skilabod",nySkila);synaSkilaStj()}).catch(mistok)}};
+$("#skilab form").onsubmit=async e=>{e.preventDefault();const v=$("#skilai"),t=v.value.trim(),vi=x=>{$("#skilavi").textContent=x;$("#skilavi").hidden=!x};if(!t)return vi("Skrifaðu skilaboðin fyrst.");if(!db)return vi("Ekkert samband. Reyndu aftur.");
+  const id=nyttId(),x={texti:t.slice(0,160),hverjir:[...skilaV],t:skilaTimi(),n:Date.now()},tk=e.target.querySelector(".btn");tk.disabled=true;try{await db.doc("skilabod/"+id).set(x);nySkila={...nySkila,[id]:x};geyma("skilabod",nySkila);v.value="";skilaV.clear();vi("");synaSkilaStj()}catch(er){console.warn(er);vi("Náði ekki að vista. Reyndu aftur.")}tk.disabled=false};
+
+/* ---------- Hittingur: hopur/fundur {b, t, pid}. Hverfur 90 mínútum eftir settan tíma ---------- */
+let fundur=lesa("fundur",null);
+const fund=()=>fundur&&by[fundur.b]&&+fundur.t>0&&Date.now()<+fundur.t+54e5?fundur:null;
+async function setja(slod,x){if(!db)throw{code:"unavailable"};const d=db.doc(slod);try{await d.update(x)}catch(e){if(e?.code!="invalid_argument")throw e;if((await d.get()).exists)throw e;await d.set(x)}}
+const mistok=e=>{console.warn(e);tost("Náði ekki að vista. Reyndu aftur.")};
+function synaFund(){const f=fund(),e=$("#fundur");e.hidden=!f;if(!f){e.dataset.h="";return}const b=by[f.b],m=minn()?metrar(minn(),b):null,n=Object.values(folk).filter(p=>p.at==f.b).length,lidid=Date.now()>=f.t;
+  const h=`<b class="num">${klT(f.t)}</b><span><strong>${lidid?"Hittingur":"Hittumst"}: ${b.n}</strong><small>${m===0?"Þú ert á staðnum":m?leid(m)+" ganga":b.a}${n?` · ${n} ${n==1?"kominn":"komnir"}`:""}</small></span><svg class="t" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>`;if(e.dataset.h!==h){e.innerHTML=h;e.dataset.h=h}}
+$("#fundur").onclick=()=>{if(fund()){nanar=fund().b;syna(true)}};
+let hittB=null,lagaB=null;
+function opnaHitt(id){if(!eg)return veljaMig(()=>opnaHitt(id));hittB=id;$("#hitth").textContent=`Hittumst: ${by[id].n}`;$("#hitt").showModal()}
+$("#hitt").onclick=e=>{const m=e.target.closest("[data-m]")?.dataset.m;if(m==null)return;$("#hitt").close();const x={b:hittB,t:Date.now()+m*6e4,pid},g=fundur;setja("hopur/fundur",x).then(()=>{fundur=x;geyma("fundur",x);syna();tost(`Hittingur kl. ${klT(x.t)}: ${by[x.b].n}`)}).catch(mistok)};
+function aflysa(){const x={...fundur,t:0};setja("hopur/fundur",x).then(()=>{fundur=x;geyma("fundur",x);syna();tost("Hittingi aflýst")}).catch(mistok)}
+function opnaVerd(id){if(!eg)return veljaMig(()=>opnaVerd(id));lagaB=id;const b=by[id],t=nu();$("#lagah").textContent=`Verð: ${b.n}`;$("#lagat").textContent=`Hvað kostar kl. ${kl(t)}? Breytist hjá öllum. Skildu eftir autt það sem þú veist ekki.`;$("#vb").value=verd(b,"b",t).p||"";$("#vd").value=verd(b,"d",t).p||"";$("#lvilla").hidden=true;$("#laga").showModal()}
+$("#laga form").onsubmit=e=>{e.preventDefault();const b=by[lagaB],t=nu(),x={};for(const k of["b","d"]){const h=$("#v"+k).value.replace(/[^\d]/g,"");if(!h)continue;const p=+h;if(p<100||p>30000){$("#lvilla").textContent="Verðið þarf að vera á bilinu 100 til 30.000 kr.";$("#lvilla").hidden=false;return}if(p!==verd(b,k,t).p)x[k]={[gluggi(b,k,t)]:{p,t:Date.now(),pid}}}
+  $("#laga").close();if(!Object.keys(x).length)return;setja("verd/"+b.id,x).then(()=>{rett={...rett,[b.id]:sameina(hlutur(rett[b.id]),x)};geyma("verd",rett);syna();tost(`Nýtt verð skráð: ${b.n}`)}).catch(mistok)};
+for(const d of["#hitt","#laga","#olv","#leikir","#skila","#naestu"])$(d).addEventListener("click",e=>{if(e.target===$(d)||e.target.closest("[data-loka]"))$(d).close()});
+
+/* ---------- Pöbbgolf ----------
+   golf/{l1,l2,…}: holurnar þrjár í hverjum leik. Hver spilari geymir þátttöku og sopa í eigin skjali, crew/{id}.golf.{l1}.
+   Næsti leikur er alltaf fyrsta númerið sem hefur engar holur, svo allir lenda í sama leik. */
+const MEST=9,par=i=>3+i%3,NOFN={"-4":"Fjórum undir","-3":"Albatros","-2":"Örn","-1":"Fugl",0:"Par",1:"Skolli",2:"Skrambi"};
+let golf=lesa("golf",{}),sopar=null;
+const gildur=g=>g&&Array.isArray(g.holur)&&g.holur.length>=3&&g.holur.length<=MEST&&g.holur.every(i=>by[i]);
+const sidasti=()=>{let n=0;while(gildur(golf["l"+(n+1)]))n++;return n};
+const leikur=()=>{const n=sidasti();return n?{id:"l"+n,...golf["l"+n]}:null},minnLeikur=()=>{const g=leikur();return g&&eg&&hlutur(eg.golf[g.id]).inn===true?g:null},holan=id=>{const g=minnLeikur();return g?g.holur.indexOf(id)+1:0};
+const med=l=>Object.entries(folk).filter(([,p])=>hlutur(p.golf[l]).inn===true);
+const stig=(p,l)=>{const q=hlutur(hlutur(p.golf[l]).s);return (golf[l]?.holur||[0,0,0]).map((_,i)=>Number.isInteger(q[i])&&q[i]>0&&q[i]<100?q[i]:null)};
+const heitiStigs=(n,par)=>n==1?"Hola í einum sopa!":NOFN[n-par]||`${n-par} yfir pari`,plus=n=>n>0?"+"+n:n==0?"0":"−"+-n;
+function veljaHolur(l){
+  const t=nu(),opnir=B.filter(b=>opid(b,t)&&opid(b,t+2)),stadir=med(l).map(([,p])=>by[p.at]).filter(Boolean),gamlar=(golf[l]?.holur||[]).join();
+  const mid=stadir.length?{la:stadir.reduce((a,b)=>a+b.la,0)/stadir.length,lo:stadir.reduce((a,b)=>a+b.lo,0)/stadir.length}:null,kost=[];
+  for(const a of opnir)for(const b of opnir)for(const c of opnir){if(a==b||b==c||a==c)continue;const h=[a.id,b.id,c.id];if(h.join()==gamlar)continue;
+    kost.push({h,s:(mid?metrar(mid,a):0)+metrar(a,b)+metrar(b,c)})}
+  kost.sort((a,b)=>a.s-b.s);const godir=kost.filter(k=>k.s<=kost[0].s+250).slice(0,60);return godir.length?godir[Math.floor(Math.random()*godir.length)].h:null}
+async function hefja(l){
+  const h=veljaHolur(l);if(!h)return tost("Of fáir staðir eru opnir núna");if(!db)return tost("Ekkert samband. Reyndu aftur.");
+  try{const g={holur:h,t:Date.now()};await db.doc("golf/"+l).set(g);golf={...golf,[l]:g};geyma("golf",golf);sopar=null;flipi="golf";valinn=null;nanar=null;syna(true);fljuga(ramma(h.map(i=>by[i])));tost(`Fyrsta hola: ${by[h[0]].n}`)}
+  catch(e){console.warn(e);tost("Náði ekki að velja holur. Reyndu aftur.")}}
+// Ný hola: opinn staður nálægt síðustu holu sem er ekki þegar á vellinum
+async function baetaHolu(){
+  const g=leikur();if(!g||g.holur.length>=MEST)return;if(!db)return tost("Ekkert samband. Reyndu aftur.");
+  const t=nu(),fra=by[g.holur.at(-1)],l=B.filter(b=>!g.holur.includes(b.id)&&opid(b,t)&&opid(b,t+1)).map(b=>({b,m:metrar(fra,b)})).sort((a,b)=>a.m-b.m),n=l.filter(x=>x.m<=(l[0]?.m||0)+150).slice(0,5);
+  if(!n.length)return tost("Enginn nýr staður er opinn nálægt");const b=n[Math.floor(Math.random()*n.length)].b,x={holur:[...g.holur,b.id],t:g.t||Date.now()};
+  try{await db.doc("golf/"+g.id).set(x);golf={...golf,[g.id]:x};geyma("golf",golf);sopar=null;syna();fljuga(ramma(x.holur.slice(-2).map(i=>by[i])));tost(`Hola ${x.holur.length}, par ${par(x.holur.length-1)}: ${b.n}`)}catch(e){console.warn(e);tost("Náði ekki að bæta við holu. Reyndu aftur.")}}
+function golfInn(l,ny){if(!eg)return veljaMig(()=>golfInn(l,ny));sopar=null;breyta({golf:{[l]:{inn:true}}});const n=med(l).length;if(ny&&n>1&&n>=Object.values(folk).filter(p=>!p.heim).length)hefja(l);else tost("Þú ert með í pöbbgolfi")}
+const VOLLUR=`<svg class="vollur" viewBox="0 0 360 120" aria-hidden="true"><path fill="#a9d3e6" d="M0 0h360v120H0z"/><path d="M0 74c60-30 120-24 180-8s120 14 180-12v66H0z" fill="#42693a"/><path d="M0 96c80-22 150-8 210 2s110 4 150-10v32H0z" fill="#5a8a4c"/><ellipse cx="262" cy="93" rx="62" ry="13" fill="#8fbd6e"/><ellipse cx="268" cy="93" rx="9" ry="3" fill="#22263a"/><path d="M268 93V24" stroke="#22263a" stroke-width="3.5" stroke-linecap="round"/><path d="M269 25l38 11-38 13z" fill="#f3ce03" stroke="#22263a" stroke-width="3" stroke-linejoin="round"/><g stroke="#22263a" stroke-width="3" stroke-linejoin="round"><path d="M92 56h34v46H92z" fill="#f3b71c"/><path d="M92 68H82q-4 0-4 5v14q0 5 4 5h10" fill="none"/><path d="M89 59q-4-13 9-14 5-9 14-4 13-3 14 7 5 8-4 12z" fill="#fffdf7"/></g><path d="M134 98q50-46 104-10" fill="none" stroke="#fffdf7" stroke-width="2.5" stroke-dasharray="1 8" stroke-linecap="round"/><circle cx="242" cy="90" r="6" fill="#fffdf7" stroke="#22263a" stroke-width="2.5"/></svg>`;
+const REGLUR=`<details style="margin-top:14px"><summary>Reglurnar</summary><ul class="reglur"><li>Þrjár holur til að byrja með, einn drykkur á hverri. Bjór, kokteill eða óáfengt, ykkar val.</li><li>Parið er fjöldi sopa til að klára drykkinn: 3, 4 og 5.</li><li>Ef stemningin er góð má bæta við holum, allt að níu. Parið er 3, 4 og 5 til skiptis.</li><li>Fæstir sopar samtals vinna.</li><li>Enginn tímamælir. Vatnsglas á milli hola.</li></ul></details>`;
+function synaGolf(){
+  const n=sidasti(),naesti="l"+(n+1),bid=med(naesti),iBid=eg&&hlutur(eg.golf[naesti]).inn===true;
+  if(!n||iBid||!med("l"+n).length){const alls=Object.entries(folk).filter(([id,p])=>!p.heim||bid.some(x=>x[0]==id));
+    return`${VOLLUR}<h2>Pöbbgolf</h2><p class="undir">Þrjár holur, þrír barir nálægt hver öðrum. Allir ýta á takkann og appið velur staðina.</p>
+    ${iBid?`<div class="andlitin">${alls.map(([id,p])=>`<span class="${bid.some(x=>x[0]==id)?"":"ekki"}">${andlit(id)}${esc(p.name)}</span>`).join("")}</div><p>${bid.length} af ${alls.length} eru með. Holurnar veljast sjálfkrafa þegar allir eru komnir.</p><button class="btn stor" data-hefja="${naesti}">Byrja núna með ${bid.length}</button><button class="btn alt stor" data-ut="${naesti}">Hætta við</button>`
+    :`${bid.length?`<div class="andlitin">${bid.map(([id,p])=>`<span>${andlit(id)}${esc(p.name)}</span>`).join("")}</div>`:""}<button class="btn stor" data-golf="${naesti}">Spila pöbbgolf</button>`}${REGLUR}`}
+  const g=leikur(),l=g.id,lid=med(l),iLeik=eg&&hlutur(eg.golf[l]).inn===true,min_=iLeik?stig(eg,l):[],nuna=iLeik?min_.findIndex(x=>x==null):-1;
+  const tafla=lid.map(([id,p])=>{const q=stig(p,l),b=q.filter(x=>x!=null).length;return{id,p,q,b,s:q.reduce((a,x,i)=>x==null?a:a+x-par(i),0)}}).sort((a,b)=>(b.b==g.holur.length)-(a.b==g.holur.length)||(b.b>0)-(a.b>0)||a.s-b.s||b.b-a.b);
+  const fj=g.holur.length,alltPar=g.holur.reduce((a,_,i)=>a+par(i),0),buid=tafla.some(x=>x.b==fj)&&tafla.every(x=>x.b==fj||x.p.heim),efstir=buid?tafla.filter(x=>x.b==fj&&x.s==tafla[0].s):[],vinna=buid?efstir.map(x=>esc(x.p.name)).join(" og "):"",byrjad=tafla.some(x=>x.b);
+  if(sopar==null&&nuna>=0)sopar=par(nuna);
+  return`<h2>${buid?`${vinna} ${efstir.length>1?"unnu":"vann"} leikinn`:"Pöbbgolf"}</h2><p class="undir">${buid?`${tafla[0].s+alltPar} sopar, ${tafla[0].s==0?"á pari":plus(tafla[0].s)+" miðað við par"}.`:iLeik?"Teldu sopana sem þú þarft til að klára drykkinn á hverri holu.":`${tafla.length} ${tafla.length==1?"er":"eru"} að spila núna.`}</p>
+  ${bid.length?`<div class="takk"><p>${bid.map(x=>esc(x[1].name)).join(", ")} ${bid.length>1?"bíða":"bíður"} eftir nýjum leik.</p></div>`:""}
+  ${iLeik?"":`<button class="btn stor" data-golf="${l}">${eg&&stig(eg,l).some(x=>x!=null)?"Koma aftur í leikinn":"Vera með í leiknum"}</button>`}
+  <ol class="holur">${g.holur.map((id,i)=>{const b=by[id],fra=i?by[g.holur[i-1]]:her(),m=metrar(fra==b?null:fra,b);if(min_[i]!=null)return`<li class="lokid"><button class="hh" data-b="${id}"><span class="nr">${i+1}</span><span><strong>${b.n}</strong><small>${min_[i]} ${min_[i]==1?"sopi":"sopar"} · ${heitiStigs(min_[i],par(i))}</small></span></button><button class="lg" data-laga="${i}" aria-label="Laga sopa á holu ${i+1}">Laga</button></li>`;return`<li class="${i==nuna?"nu":""}"><button class="hh" data-b="${id}"><span class="nr">${i+1}</span><span><strong>${b.n}</strong><small>${merki(b)}</small><small>${m==null?b.a:`${leid(m)} ganga`}</small></span><span class="par num">Par ${par(i)}</span></button>
+    ${i==nuna?`<div class="sopar"><button data-sopi="-1" aria-label="Færri sopar"><svg class="t" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><div aria-live="polite"><b class="num">${sopar}</b><small>${heitiStigs(sopar,par(i))}</small></div><button data-sopi="1" aria-label="Fleiri sopar"><svg class="t" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div><button class="btn stor" data-skra="${i}">Skrá ${sopar} ${"sopa"}</button>`:""}</li>`}).join("")}</ol>
+  ${iLeik&&fj<MEST?`<button class="btn alt stor" data-hola>Bæta við holu ${fj+1}, par ${par(fj)}</button>`:""}
+  ${tafla.length?`<h3 style="margin-top:22px">Staðan</h3><div class="rulla"><table class="stig num"><thead><tr><th>Spilari</th>${g.holur.map((_,i)=>`<th>${fj>3?i+1:"Par "+par(i)}</th>`).join("")}<th>Alls</th></tr></thead><tbody>${tafla.map(x=>`<tr><td><div>${andlit(x.id)}<span>${esc(x.p.name)}</span></div></td>${x.q.map(q=>`<td>${q??"–"}</td>`).join("")}<td>${x.b?plus(x.s):"–"}</td></tr>`).join("")}</tbody></table></div>`:""}
+  <div class="adg"><button class="btn alt" data-golfkort>Holurnar á korti</button>${!byrjad&&iLeik?`<button class="btn alt" data-hefja="${l}">Velja aðrar holur</button>`:""}${byrjad&&(buid||nuna<0)?`<button class="btn ${buid?"":"alt"}" data-golf="${naesti}">${iLeik?"Spila aftur":"Nýr leikur"}</button>`:""}${iLeik?`<button class="btn alt" data-haetta="${l}">Hætta í golfinu</button>`:""}</div>${REGLUR}`}
+function skraSopa(i){const l=leikur()?.id,g=leikur();if(!l||!eg)return;const n=sopar,fyrir=pid,var_=eg.at;sopar=null;breyta({at:g.holur[i],heim:null,golf:{[l]:{s:{[i]:n}}}});if(stig(eg,l).every(x=>x!=null))efni.scrollTop=0;tost(`${heitiStigs(n,par(i))}${i<g.holur.length-1?`. Næst: ${by[g.holur[i+1]].n}`:""}`,()=>{sopar=null;bida.push({id:fyrir,b:{at:var_,golf:{[l]:{s:{[i]:null}}},upd:Date.now()}});geyma("bid",bida);syna();senda()})}
+
+/* ---------- Þátttakendur og skráningar ----------
+   roster/{id}: nafnalistinn, aðeins eigandi síðunnar breytir honum.
+   crew/{id}: staður og drykkir. Hver drykkur er sér lykill í log, svo tveir símar skrifa aldrei hvor yfir annan.
+   Óvistaðar breytingar bíða í símanum (bid) þar til þær komast til skila. */
+let pid=lesa("pid",null),roster=lesa("roster",null),crew=lesa("crew",{}),bida=lesa("bid",[]),sendir=false;
+const hlutur=x=>x&&typeof x=="object"&&!Array.isArray(x)?x:{};
+const sameina=(a,b)=>{const o={...a};for(const k in b)o[k]=b[k]&&typeof b[k]=="object"?sameina(hlutur(o[k]),b[k]):b[k];return o};
+const hreint=(n,p)=>({name:String(n||"Nafnlaus").slice(0,24),at:by[p.at]?p.at:null,upd:+p.upd||0,golf:hlutur(p.golf),olvun:Object.values(hlutur(p.olvun)).filter(x=>x&&Number.isInteger(x.n)&&x.n>=0&&x.n<=37&&+x.t>0&&+x.t<8e15).sort((a,b)=>a.t-b.t).at(-1)||null,heim:+p.heim>0&&+p.heim<8e15?+p.heim:null,log:Object.entries(hlutur(p.log)).filter(([,x])=>x&&!x.x&&Object.hasOwn(HEITI,x.k)&&+x.t>0&&+x.t<8e15).map(([i,x])=>({i,k:x.k,b:by[x.b]?x.b:null,t:+x.t,p:+x.p||null,s:typeof x.s=="string"?x.s.slice(0,24)||null:null})).sort((a,b)=>a.t-b.t)});
+/* Grunnhópurinn er alltaf til staðar; nafnalistinn í gagnagrunninum bætist ofan á hann */
+const GRUNN=Object.fromEntries(HOPUR.map(([id,name],n)=>[id,{name,n}])),listi=()=>({...GRUNN,...roster}),andlit=id=>`<i class="andlit" style="--lit:${FIG.lit(id)}">${FIG.mynd(id,1)}</i>`;
+function reikna(){folk={};for(const[id,m]of Object.entries(listi())){if(!m||m.falinn)continue;let p=hlutur(crew[id]);for(const q of bida)if(q.id==id)p=sameina(p,q.b);folk[id]=hreint(m.name,p)}eg=pid&&folk[pid]||null}
+function breyta(b){b.upd=Date.now();bida.push({id:pid,b});geyma("bid",bida);syna();senda()}
+async function senda(){
+  if(!db||sendir||!bida.length||tenging=="les")return;sendir=true;
+  const id=bida[0].id,n=bida.filter(q=>q.id==id),b=n.reduce((o,q)=>sameina(o,q.b),{});let bid=0;
+  try{const d=db.doc("crew/"+id);try{await d.update(b)}catch(e){if(e?.code!="invalid_argument")throw e;const g=await d.get();if(g.exists)throw e;await d.set({at:null,log:{},...b})}
+    crew[id]=sameina(hlutur(crew[id]),b);bida=bida.filter(q=>!n.includes(q));geyma("bid",bida);geyma("crew",crew);if(tenging!="live"){tenging="live"}syna()}
+  catch(e){console.warn(e);if(e?.code=="invalid_argument"){tenging="les";syna()}else bid=6000}
+  sendir=false;if(bida.length&&tenging!="les")setTimeout(senda,bid)}
+addEventListener("online",senda);
+let tostT;function tost(m,f){const t=$("#tost");t.children[0].textContent=m;t.children[1].hidden=!f;t.children[1].onclick=()=>{f();t.classList.remove("a")};t.classList.add("a");clearTimeout(tostT);tostT=setTimeout(()=>t.classList.remove("a"),4500)}
+let eftir=null,sidNofn="";
+function veljaMig(f,byrjun){eftir=f||null;$("#loka").hidden=!!byrjun;synaNofn();$("#hver").showModal();$("#hver").scrollTop=0}
+function synaNofn(){
+  const l=Object.entries(listi()).filter(([,m])=>m).sort((a,b)=>(a[1].n||0)-(b[1].n||0)),lina=Object.fromEntries(HOPUR.map(h=>[h[0],h[2]]));
+  const html=l.filter(([,m])=>!m.falinn).map(([id,m],i)=>{const c=talning(folk[id]?.log||[]),n=c.b+c.d;return`<li style="--i:${i}"><button class="kall" style="--lit:${FIG.lit(id)}" data-pid="${esc(id)}" aria-pressed="${id==pid}">${FIG.mynd(id)}<span><strong>${esc(m.name)}</strong><small>${id==pid?"Síðast valið":esc(lina[id]||"Með í för")}</small></span></button></li>`}).join("");
+  if(html!==sidNofn){$("#nofn").innerHTML=html;sidNofn=html}
+  $("#nytt").hidden=!eigandi;if(eigandi)$("#stjorn").innerHTML=l.map(([id,m])=>`<li><span>${esc(m.name)}</span><button class="x" ${m.falinn?"data-aftur":"data-fela"}="${esc(id)}">${m.falinn?"Setja aftur":"Fela"}</button></li>`).join("")}
+$("#loka").onclick=()=>$("#hver").close();$("#hver").addEventListener("close",()=>eftir=null);
+$("#hver").addEventListener("cancel",e=>{if($("#loka").hidden)e.preventDefault()});
+const villa=t=>{$("#nvilla").textContent=t;$("#nvilla").hidden=!t};
+async function nafnaskra(id,m){try{await db.doc("roster/"+id).set(m);roster={...roster,[id]:m};geyma("roster",roster);villa("");syna();return true}catch(e){console.warn(e);villa("Náði ekki að vista. Reyndu aftur.");return false}}
+$("#nofn").onclick=e=>{const k=e.target.closest("[data-pid]"),g=$("#hver");if(!k||!g.open||$("#kvedja").open)return;const byrjun=$("#loka").hidden,f=eftir;
+  pid=k.dataset.pid;geyma("pid",pid);if(db&&uid)db.doc(`data/users/${uid}/val`).set({pid}).catch(()=>{});villKind=null;
+  if(!byrjun){g.close();syna();return f?f():tost(`Skál, ${eg?.name}`)}
+  heilsa(k);syna();f?.()};
+// „Gerum okkur glaðan dag.“ þegar figúra er valin í byrjun. Fer sjálf eftir rúmar þrjár sekúndur eða þegar ýtt er á skjáinn
+let kvT;
+function heilsa(fra){const d=$("#kvedja"),r=fra.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));d.style.setProperty("--lit",FIG.lit(pid));d.classList.toggle("dokk",FIG.lit(pid).match(/\w\w/g).reduce((n,h,i)=>n+parseInt(h,16)*[.3,.59,.11][i],0)<120);$("#kvedjaf").innerHTML=FIG.mynd(pid);d.showModal();clearTimeout(kvT);kvT=setTimeout(lokaKvedju,3400);
+  if(kyrrt)return $("#hver").close();
+  d.animate([{clipPath:`circle(${r.width/3}px at ${x}px ${y}px)`},{clipPath:`circle(${R}px at ${x}px ${y}px)`}],{duration:700,easing:"cubic-bezier(.45,0,.2,1)"}).finished.then(()=>$("#hver").close(),()=>$("#hver").close());
+  [...d.firstElementChild.children].forEach((e,i)=>e.animate([{opacity:0,transform:i?"translateY(18px)":"translateY(26px) scale(.94)"},{opacity:1,transform:"none"}],{duration:620,delay:220+i*90,easing:UT,fill:"backwards"}))}
+function lokaKvedju(){clearTimeout(kvT);if($("#hver").open)$("#hver").close();$("#kvedja").close()}
+$("#kvedja").onclick=lokaKvedju;$("#kvedja").addEventListener("cancel",e=>{e.preventDefault();lokaKvedju()});
+document.addEventListener("touchstart",()=>{},{passive:true});// svo :active virki í Safari á síma
+$("#stjorn").onclick=e=>{const d=e.target.closest("button")?.dataset;if(!d)return;const id=d.fela||d.aftur;nafnaskra(id,{...listi()[id],falinn:!!d.fela})};
+$("#nytt").onsubmit=async e=>{e.preventDefault();const reitur=$("#nafn"),til=new Set(Object.values(listi()).map(m=>m.name.toLowerCase())),n=[...new Set(reitur.value.split(/[,;\n]+/).map(x=>x.trim().slice(0,24)).filter(Boolean))];
+  if(!n.length)return villa("Skrifaðu nafn fyrst.");const ny=n.filter(x=>!til.has(x.toLowerCase()));if(!ny.length)return villa("Þessi nöfn eru þegar á listanum.");
+  const t=e.target.querySelector("button");t.disabled=true;const eftirst=[];let i=0;for(const x of ny)if(!await nafnaskra(nyttId(),{name:x,n:Date.now()+i++}))eftirst.push(x);t.disabled=false;reitur.value=eftirst.join(", ")};
+const nyttId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+$("#eg").onclick=()=>veljaMig();
+function baeta(k,teg){if(!eg)return veljaMig(()=>baeta(k,teg));const b=minn(),i=nyttId(),fyrir=pid;villKind=null;breyta({log:{[i]:{k,b:b?.id||null,t:Date.now(),p:b&&k!="w"?verd(b,k,nu()).p:null,...(teg?{s:teg}:{})}}});tost(`${teg?`${teg} komið á blað`:`${HEITI[k]} skráð${k=="w"?"":"ur"}`}${b?": "+b.n:""}`,()=>eyda(i,fyrir));if(afengt({k,s:teg}))nyrAf=true;if(!$("#teg").open)kannaOlv()}
+function eyda(i,id=pid){bida.push({id,b:{log:{[i]:{x:true}},upd:Date.now()}});geyma("bid",bida);syna();senda()}
+function inn(id){if(!eg)return veljaMig(()=>inn(id));const a=eg.at==id?null:id;breyta({at:a,...(a?{heim:null}:{})});if(a)tost(`Þinn staður: ${by[id].n}`);else{sidFra={pid,b:id};geyma("sidFra",sidFra);$("#tost").classList.remove("a");syna();opnaNaestu(by[id])}}
+// Þegar farið er af stað: fjórir næstu opnu staðir, og næsta hola fremst ef pöbbgolf er í gangi
+let naestuStadir=[];
+function opnaNaestu(fra){const t=nu(),k=kind(),g=minnLeikur(),hi=g?stig(eg,g.id).findIndex(x=>x==null):-1,hola=hi>=0?by[g.holur[hi]]:null;
+  const l=B.filter(b=>b!==fra&&b!==hola).map(b=>({b,m:metrar(fra,b)})).filter(x=>opid(x.b,t+min(x.m)/60)).sort((a,b)=>a.m-b.m).slice(0,hola?3:4);
+  if(!l.length&&!hola)return tost("Staður hreinsaður");naestuStadir=[fra,...(hola?[hola]:[]),...l.map(x=>x.b)];
+  $("#naestp").textContent=`Næstu opnu staðir við ${fra.n}. ${k=="b"?"Bjórverð":"Drykkjarverð"} fylgir.`;
+  $("#naestl").innerHTML=(hola?`<p class="hola-n">Næsta hola: ${hi+1}, par ${par(hi)}</p>${stadurRod(hola,k,t,metrar(fra,hola))}${l.length?'<p class="hola-n">Aðrir staðir nálægt</p>':""}`:"")+l.map(x=>stadurRod(x.b,k,t,x.m)).join("");
+  $("#naestu").showModal();$("#naestu").scrollTop=0}
+$("#naestl").onclick=e=>{const b=e.target.closest("[data-b]");if(b){$("#naestu").close();nanar=b.dataset.b;syna(true)}};
+$("#naestk").onclick=()=>{$("#naestu").close();nanar=null;valinn=null;flipi="kort";syna();fljuga(ramma(naestuStadir))};
+$("#telja").onclick=e=>{const b=e.target.closest("[data-tel]");if(!b)return;const k=b.dataset.tel;k=="s"?opnaOlv():k=="w"?baeta(k):opnaTeg(k)};
+$("#flipar").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;const sama=flipi==b.dataset.f&&!nanar;flipi=b.dataset.f;nanar=null;syna(sama);if(flipi=="kort"&&sama){valinn=null;syna();fljuga(ramma(minnLeikur()?minnLeikur().holur.map(i=>by[i]):B))}};
+const aKort=id=>{nanar=null;flipi="kort";valinn=id;syna();fljuga(aStad(by[id]))};
+$("#spjald").onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;if("loka"in d){valinn=null;syna()}else if(d.b)velja(d.b);else if(d.inn)inn(d.inn);else if(d.nanar){nanar=d.nanar;syna(true)}};
+efni.addEventListener("click",e=>{const b=e.target.closest("button");yttA=b?[...efni.querySelectorAll("button")].indexOf(b):-1;setTimeout(()=>yttA=-1)},true);
+efni.onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;if(d.b)velja(d.b);else if(d.k){villKind=d.k;syna()}else if(d.r){rada=d.r;syna()}else if(d.syn){stadasyn=d.syn;syna()}else if(d.hs){hopsyn=d.hs;syna()}else if("opid"in d){opidEing=!opidEing;syna()}else if("kl"in d){synaKl=!synaKl;syna()}else if("til"in d){nanar=null;syna()}else if(d.kort)aKort(d.kort);else if("golfkort"in d){nanar=null;valinn=null;flipi="kort";syna();fljuga(ramma(leikur().holur.map(i=>by[i])))}else if(d.inn)inn(d.inn);else if("olv"in d)opnaOlv();else if("skilaprufa"in d){const l=oll();synaSkila(l[prufa++%l.length].m)}else if("skilany"in d){skilaV.clear();$("#skilavi").hidden=true;synaSkilaStj();$("#skilab").showModal()}else if("skilaaf"in d){geyma("skilaAf",!lesa("skilaAf",false));syna()}else if(d.minus)faekka(d.minus);else if(d.plus)baeta(d.plus,d.plus=="w"?null:eg.log.filter(q=>q.k==d.plus).at(-1)?.s||null);else if(d.tegund)opnaTeg(d.tk,d.tegund);else if(d.hitt)opnaHitt(d.hitt);else if("affund"in d)aflysa();else if(d.verd)opnaVerd(d.verd);else if("heim"in d){const h=eg.heim?null:Date.now();breyta({heim:h,...(h?{at:null}:{})});tost(h?"Hópurinn sér að þú ert heima":"Þú ert aftur á röltinu")}else if(d.golf)golfInn(d.golf,d.golf!=leikur()?.id);else if("hola"in d){b.disabled=true;baetaHolu().then(()=>{sidastaMynd="";syna()})}else if(d.haetta){const l=d.haetta,q=pid;sopar=null;breyta({golf:{[l]:{inn:false}}});efni.scrollTop=0;fljuga(ramma(B));tost("Þú ert hættur í golfinu",()=>{if(pid==q){sopar=null;breyta({golf:{[l]:{inn:true}}})}})}else if(d.ut)breyta({golf:{[d.ut]:{inn:false}}});else if(d.hefja){b.disabled=true;hefja(d.hefja).then(()=>{sidastaMynd="";syna()})}else if(d.sopi){sopar=Math.min(20,Math.max(1,sopar+ +d.sopi));syna()}else if(d.skra)skraSopa(+d.skra);else if(d.laga){sopar=eg&&stig(eg,leikur().id)[d.laga];breyta({golf:{[leikur().id]:{s:{[d.laga]:null}}}})}else if("nafn"in d)veljaMig();else if(d.eyda)eyda(d.eyda)};
+efni.oninput=e=>{if(e.target.id=="kls"){profun=+e.target.value;geyma("klukka",profun);if($("#klv"))$("#klv").textContent=kl(profun)}};
+efni.onchange=e=>{if(e.target.id=="kls"){e.target.blur();sidastaMynd="";syna()}};
+
+/* ---------- Í beinni ---------- */
+async function tengja(){
+  const c=window.claude,ein=()=>{tenging="ein";syna()};if(!c?.use)return ein();
+  const bid=setTimeout(()=>tenging=="bid"&&ein(),12000);
+  const[d,u]=await Promise.all([c.use("db"),c.use("user")]).catch(()=>[]);
+  if(!d){clearTimeout(bid);return ein()}
+  db=d;uid=await u?.id?.()||null;eigandi=await u?.isOwner?.()||false;const ma=await u?.can?.("data.write");
+  let lesid=false;const villur=e=>{console.warn(e);clearTimeout(bid);ein()};
+  const ny=s=>Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));
+  db.collection("roster").onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;roster=ny(s);geyma("roster",roster);syna()},villur);
+  db.collection("crew").onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;crew=ny(s);geyma("crew",crew);if(!s.metadata?.fromCache){clearTimeout(bid);if(tenging!="les")tenging=ma===false?"les":"live";senda()}syna()},villur);
+  db.doc("hopur/fundur").onSnapshot(s=>{if(!s.exists)return;const f=fundur;fundur=s.data();geyma("fundur",fundur);syna();if(fund()&&lesid&&fundur.pid!=pid&&(f?.t!==fundur.t||f?.b!==fundur.b))tost(`${folk[fundur.pid]?.name||"Hópurinn"}: hittumst kl. ${klT(fundur.t)}, ${by[fundur.b].n}`);lesid=true},e=>console.warn(e));
+  db.collection("verd").onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;rett=ny(s);geyma("verd",rett);syna()},e=>console.warn(e));
+  db.collection("skilabod").onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;nySkila=ny(s);geyma("skilabod",nySkila);if($("#skilab").open)synaSkilaStj()},e=>console.warn(e));
+  db.collection("golf").onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;const f=leikur();golf=ny(s);geyma("golf",golf);const g=leikur();syna();const vidbot=g&&f&&g.id==f.id&&g.holur.length>f.holur.length&&f.holur.every((h,i)=>h==g.holur[i]);if(vidbot){if(eg&&hlutur(eg.golf[g.id]).inn)tost(`Ný hola ${g.holur.length}: ${by[g.holur.at(-1)].n}`)}else if(g&&(g.id!=f?.id||g.holur.join()!=f.holur.join())){sopar=null;if(eg&&hlutur(eg.golf[g.id]).inn&&!nanar&&!document.querySelector("dialog[open]")){flipi="golf";syna(true);fljuga(ramma(g.holur.map(i=>by[i])))}}},e=>console.warn(e));
+  if(!pid&&uid)db.doc(`data/users/${uid}/val`).get().then(g=>{const v=g.exists&&g.data().pid;if(!pid&&v){pid=v;geyma("pid",pid);syna()}}).catch(()=>{});
+}
+syna(true);{const v=ramma(B),w=Math.min(v.w,H*cw()/ch());syn=takmarka({x:v.x+40,y:v.y+(ch()-synilegt())/2*(w-v.w)/cw(),w})}teikna(true);tengja();veljaMig(null,true);
+const ro=new ResizeObserver(()=>teikna(true));ro.observe($("main"));
+setInterval(()=>{if(!document.hidden)syna()},30000);
+}
+</script>
+</body>
+</html>
